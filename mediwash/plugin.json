@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "mediwash",
   "name": "MediWash 归档入库与权重洗版",
-  "version": "3.2.17",
+  "version": "3.2.18",
   "min_mediary_version": "3.4.6",
   "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
   "action_runtime": {
@@ -91,6 +91,13 @@
             "type": "switch",
             "label": "发送入库与洗版通知",
             "default": true
+          },
+          {
+            "key": "mute_native_new_archive_notify",
+            "type": "switch",
+            "label": "宿主新片入库时静默插件侧「整理完成」通知",
+            "help": "开启后，仅当本批全为新片入库（无洗版升级、无去重回收、无失败告警）时静默插件侧通知，避免与宿主原生通知重复；洗版升级、回收清理与失败告警仍正常推送",
+            "default": false
           }
         ]
       }

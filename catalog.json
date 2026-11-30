@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.16",
+      "version": "3.2.17",
       "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -26,16 +26,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.30/medifind-3.2.16-linux-amd64.tar.gz",
-          "sha256": "6c45cb37e4addb8d5db99a30dd32d12c656caf3faf64c4e4f6d9627e6c6bce73",
-          "size": 6182502
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/medifind-3.2.17-linux-amd64.tar.gz",
+          "sha256": "25931775db1199038fd97e082f190860ba897e6a089ddbec2996629fa5e97893",
+          "size": 6251514
         }
       }
     },
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.2.17",
+      "version": "3.2.18",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -63,16 +63,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/mediwash-3.2.17-linux-amd64.tar.gz",
-          "sha256": "9633e155acc230a23b9360f86497d619e82b1ce07d426e3fff514ceab31907e1",
-          "size": 4486116
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/mediwash-3.2.18-linux-amd64.tar.gz",
+          "sha256": "8f1f9d17f27840c07df67d9cc3ffa545e924d2786c4546aa48ee4fe101470dfd",
+          "size": 4579904
         }
       }
     },
     {
       "id": "medinext",
       "name": "MediNext 302 播放负载与风控",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
@@ -90,9 +90,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/medinext-2.2.1-linux-amd64.tar.gz",
-          "sha256": "bce91a79e3d3ac979408fa999b0b949bd7d960e1c1ee1bb9dc49aa45e3c7e83d",
-          "size": 3772517
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/medinext-2.2.2-linux-amd64.tar.gz",
+          "sha256": "a4dc4f11c5fdd7405fed270f77e784a5147d551bab72d9e3f0cc11160e1e6eb5",
+          "size": 3804213
         }
       }
     },
