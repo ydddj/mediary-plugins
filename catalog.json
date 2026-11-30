@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "medifind",
+      "name": "MediFind 网盘聚合引擎",
+      "version": "3.2.15",
+      "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "api_version": 1,
+      "min_mediary_version": "3.4.6",
+      "permissions": [
+        "catalog:read",
+        "subscriptions:read",
+        "subscriptions:write",
+        "media-library:read",
+        "integrations:read",
+        "integrations:run",
+        "open115:read",
+        "open115:write",
+        "settings:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/medifind-3.2.15-linux-amd64.tar.gz",
+          "sha256": "d5e3b9ec1f58a419954ab00a31868e2b8af401f998a24bbb1f1e5c2d411e7c1a",
+          "size": 6169043
+        }
+      }
+    },
+    {
+      "id": "mediwash",
+      "name": "MediWash 归档入库与权重洗版",
+      "version": "3.2.17",
+      "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "api_version": 1,
+      "min_mediary_version": "3.4.6",
+      "permissions": [
+        "media-library:read",
+        "media-library:delete",
+        "media-library:scan",
+        "open115:read",
+        "open115:write",
+        "integrations:read",
+        "integrations:run",
+        "catalog:read",
+        "settings:read",
+        "filters:read",
+        "sites:read",
+        "torrents:read",
+        "media-downloads:create",
+        "media-downloads:organize",
+        "downloads:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/mediwash-3.2.17-linux-amd64.tar.gz",
+          "sha256": "9633e155acc230a23b9360f86497d619e82b1ce07d426e3fff514ceab31907e1",
+          "size": 4486116
+        }
+      }
+    },
+    {
+      "id": "medinext",
+      "name": "MediNext 302 播放负载与风控",
+      "version": "2.2.1",
+      "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "api_version": 1,
+      "min_mediary_version": "3.4.6",
+      "permissions": [
+        "media-library:read",
+        "media-service:read",
+        "media-service:write",
+        "open115:read",
+        "settings:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/medinext-2.2.1-linux-amd64.tar.gz",
+          "sha256": "bce91a79e3d3ac979408fa999b0b949bd7d960e1c1ee1bb9dc49aa45e3c7e83d",
+          "size": 3772517
+        }
+      }
+    },
+    {
+      "id": "mediplug",
+      "name": "MediPlug 插件源与 GitHub 桥接",
+      "version": "1.0.5",
+      "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediplug",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "api_version": 1,
+      "min_mediary_version": "3.4.6",
+      "permissions": [
+        "plugins:read",
+        "settings:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.29/mediplug-1.0.5-linux-amd64.tar.gz",
+          "sha256": "8e372e339952f75cbe8d5d8646181dd811d84f5f4f16083d31b84d986b90d657",
+          "size": 3635568
+        }
+      }
+    },
+    {
+      "id": "medilaox",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medilaox",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "name": "MediLaox 115 老乡互传",
+      "version": "1.0.0",
+      "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
+      "api_version": 1,
+      "min_mediary_version": "3.4.6",
+      "permissions": [
+        "settings:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.11.30/medilaox-1.0.0-linux-amd64.tar.gz",
+          "sha256": "2bf31a5c04b272c1996e5d23ccd8f1833c753510d9b0621ea413ffaae9a6393e",
+          "size": 3417362
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "api_version": 1,
+  "id": "medilaox",
+  "name": "MediLaox 115 老乡互传",
+  "version": "1.0.0",
+  "min_mediary_version": "3.4.6",
+  "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
+  "action_runtime": {
+    "entrypoint": "./plugin"
+  },
+  "ui": {
+    "dir": "./ui",
+    "entry": "index.html",
+    "title": "MediLaox 115 老乡互传",
+    "eyebrow": "115 聊天文件发送 · 指定目录直存 · 大目录索引自动拆批 · 标签分流 · 多账号池",
+    "trigger": {
+      "label": "工作台",
+      "icon": "edit"
+    }
+  },
+  "requested_scopes": [
+    "settings:read",
+    "notifications:send"
+  ],
+  "auto_grant_scopes": false,
+  "settings_schema": {
+    "sections": [
+      {
+        "title": "基础开关",
+        "alert": "本插件采用手动按需收发模式（不启用后台定时轮询）。请在插件卡片点击「工作台」完成 115 多账号扫码登录或手动导入 Cookie，以及老乡文件发送、一键直存接收和联系人记录查看。",
+        "fields": [
+          {
+            "key": "$enabled",
+            "type": "switch",
+            "label": "启用插件",
+            "default": false
+          },
+          {
+            "key": "notify",
+            "type": "switch",
+            "label": "发送/接收完成后推送主程序通知",
+            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通知渠道",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  "data_view": {
+    "title": "115 老乡互传收发记录",
+    "file": "data/dashboard.json",
+    "item_label": "互传记录",
+    "summary": [
+      { "key": "accounts_count", "label": "已绑账号" },
+      { "key": "active_account", "label": "当前账号" },
+      { "key": "send_count", "label": "发送记录" },
+      { "key": "receive_count", "label": "接收记录" },
+      { "key": "active_jobs", "label": "运行中任务" },
+      { "key": "last_result", "label": "最近状态" }
+    ],
+    "fields": [
+      { "key": "title", "label": "路径 / 消息", "primary": true },
+      { "key": "kind", "label": "类型" },
+      { "key": "contact", "label": "联系人 / 群" },
+      { "key": "account", "label": "账号" },
+      { "key": "status", "label": "状态" },
+      { "key": "detail", "label": "说明" },
+      { "key": "updated_at", "label": "时间" }
+    ]
+  }
+}
