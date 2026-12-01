@@ -1,6 +1,6 @@
-# MediNext 302 播放负载与风控引擎 (v2.2.2)
+# MediNext 302 播放负载与风控引擎 (v2.2.6)
 
-面向 **Mediary 3.4.6+ / 3.4.8+** 的纯原生 Rust 302 播放调度与观影风控插件（基于宿主 `playback_hook` 常驻 Unix Socket + `rusqlite` WAL 高并发存储，**零额外反代端口**）。
+面向 **Mediary 3.5.0+** 的纯原生 Rust 302 播放调度与观影风控插件（基于宿主 `playback_hook` 常驻 Unix Socket + `rusqlite` WAL 高并发存储，**零额外反代端口**）。
 
 在 `medifind`（找片转存进货） → `mediwash`（监控目录归档入库 + 权重洗版） → **`medinext`（302 播放负载与观影风控）** 三段式全栈媒体流水线中，承担下游核心播放调度职责，原生平替 NextEmby：
 
