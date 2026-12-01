@@ -1,10 +1,10 @@
-# MediWash 归档入库与权重洗版引擎 (v3.2.21)
+# MediWash 归档入库与权重洗版引擎 (v3.2.22)
 
 面向 **Mediary v3.5.0+** 的 Rust 115 监控目录自动归档入库与双引擎权重洗版插件（`rusqlite` WAL 瘦身存储 + 纯 `action_runtime` 零常驻进程）。
 
 在 `medifind`（找片转存进货） → **`mediwash`（监控目录归档入库 + 权重洗版覆盖）** → `medinext`（302 播放负载）三段式全栈媒体流水线中，承担中游核心职责：
 
-- **115 监控目录归档入库（内置权重洗版选项）**：监控 115 待整理目录（电影/剧集/动漫全部混放即可），胜出文件直接调用 Mediary 原生 `POST /api/plugin/open115/files/organize` 一步完成二级分类（`category.yaml`）、模板重命名、字幕跟随与 STRM 入库；自动保护「蓝光原盘」专区的 `.iso` 文件。
+- **115 监控目录归档入库（内置权重洗版选项）**：监控 115 待整理目录（电影/剧集/动漫全部混放即可），胜出文件直接调用 Mediary 原生 `POST /api/plugin/open115/files/organize` 一步完成二级分类（`category.yaml`）、字幕跟随与 STRM 入库；命名模板全程实时读取主程序全局电影/剧集重命名模板（`movie_rename_format` / `tv_rename_format`），在 MediWash 显式选好归档目标库 `target_cid` 即可完全脱离宿主转存任务运行（若宿主仍保留转存任务也会继续透传 `task_name` 复用目标目录缓存）；自动保护「蓝光原盘」专区的 `.iso` 文件。
 - **全面适配 Mediary v3.5.0+ `{{resourceType}}` 片源类型与 `{{webSource}}` 流媒体平台重命名**：
   - 宿主 115 原生归档与 PT 整理双链路原生注入 **`{{resourceType}}` / `{{resource_type}}`**（14 项词边界标准化：`BDRemux` / `REMUX` / `UHD BluRay` / `BluRay` / `WEB-DL` / `WEBRip` / `BDRip` / `BDISO` / `BDMV` / `MiniBD` / `HDTV` / `HDRip` / `DVDRip` / `DVD`）与 **`{{webSource}}` / `{{web_source}}`**（20 个国际与国内/亚洲流媒体平台缩写：`NF` / `AMZN` / `DSNP` / `ATVP` / `HMAX` / `HULU` / `PMTP` / `PCOK` / `ITUN` / `CR`、`BILI` / `IQ` / `YK` / `TX` / `MGTV` / `BAHA` / `KKTV` / `MYTV` / `VIU` / `FRIDAY`），推荐组合判空写法 `{% if webSource %}.{{webSource}}{% endif %}{% if resourceType %}.{{resourceType}}{% endif %}`。
 - **低分落败直移 115 回收站 + 新源确认后安全删旧**：对接 `POST /api/plugin/open115/files/delete`（`open115:write`），低分淘汰或已在库内的重复文件可直接移入 115 官方回收站；洗版升级确认新源入库后再安全清理旧低分源。
