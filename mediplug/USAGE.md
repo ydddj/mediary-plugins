@@ -1,8 +1,8 @@
-# MediPlug 使用说明 (v1.0.6)
+# MediPlug 使用说明 (v1.0.7)
 
 ## 1. 安装与首次配置（适配 Mediary v3.5.0+）
 
-1. 将打包产物 `dist/mediplug-1.0.6-linux-amd64.tar.gz` 在 Mediary「**插件 → 插件中心**」上传安装（或通过 `ydddj/mediary-plugins` 索引源一键安装与热更新）。
+1. 将打包产物 `dist/mediplug-1.0.7-linux-amd64.tar.gz` 在 Mediary「**插件 → 插件中心**」上传安装（或通过 `ydddj/mediary-plugins` 索引源一键安装与热更新）。
 2. 在「**已安装**」页点击 **MediPlug** 卡片的「**配置**」：
    - 勾选授予 `plugins:read`、`settings:read`、`notifications:send` 权限；
    - 开启「**启用插件**」（自动拉起本地 `http://127.0.0.1:18119/catalog.json` 常驻转换服务，停用时 3 秒内自动回收退出）并保存。
@@ -25,11 +25,13 @@
      - 根目录直接包含 `plugin.json` 与 `0755` 权限可执行文件 `plugin`；
      - 严禁包含 `config.json` 或 `data/` 运行态目录，禁止符号链接越界；
      - 解压后体积 `<= 250 MB`；
-     - `requested_scopes` 仅允许 Mediary v3.5.0 合法 scope（完整支持新增的 `media-migration:write`、`media-cast:write`、`cookiecloud:read`、`downloader:read`、`downloads:write`、`sites:write`、`sites:adapt`、`filters:write`、`logs:read`）；
+     - `requested_scopes` 仅允许 Mediary v3.5.0 权威 31 项合法 scope（含 `dashboard:read`、`media-migration:write`、`media-cast:write`、`cookiecloud:read`、`downloader:read`、`downloads:write`、`sites:write`、`sites:adapt`、`filters:write`、`logs:read`）；
      - `playback_hook`：须同时声明常驻 `runtime`；`transport="unix"` 时不得填写 `endpoint` 且 `socket` 必须位于插件 `data/` 目录内相对非符号链接路径；`transport="http"` 时须填写不含凭据的本机回环 `endpoint` 且不得填写 `socket`；`path` 与 `timeout_ms` 合法；
      - `resource_search`：须同时声明 `action_runtime`，`source_id <= -2`，`action` / `transfer_action` 有效，`timeout_seconds` 在 `1 ~ 300` 秒合法范围内；
      - `interactive_view`：须同时声明 `action_runtime`，合法 `action` / `search_action`，`fields` 为非空数组且每项 `key` 合法无重复；
-     - `site_adapter`：须同时声明 `action_runtime` 且声明合法动作名；
+     - `site_adapter`：须同时声明 `action_runtime`、`sites:adapt` 权限、合法动作名，且 `timeout_seconds` 在 `1 ~ 120` 秒内；
+     - `external_actions`：非空时须同时声明 `action_runtime` 与合法无重动作名；
+     - `ui_dir` / `ui.dir` / `ui.entry`：`ui_dir` 与 `ui.dir` 须指向同一安全相对非隐藏/非 `data/`/非根目录，`ui.entry` 须为 `.html` 或 `.htm` 文件；
      - 自动检测官方源插件 ID 命名空间冲突，并展示包内 `version`/`requested_scopes` 同索引 `version`/`permissions` 一致性核验结果。
    - 自动展示检测到的扩展能力徽章与兼容说明，计算精确字节数 `size` 与 `sha256`，支持将多个插件合并导出标准 `catalog.json`，或一键挂载到本地桥接源测试安装。
 5. **全局设置与记录**：
