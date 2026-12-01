@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.2.6",
+  "version": "2.2.7",
   "min_mediary_version": "3.5.0",
   "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
   "runtime": {
@@ -21,8 +21,8 @@
   "ui": {
     "dir": "./ui",
     "entry": "index.html",
-    "title": "MediNext 302 播放负载与风控",
-    "eyebrow": "302 负载均衡 · 秒传 · 风控",
+    "title": "MediNext 302 负载均衡",
+    "eyebrow": "302 负载 · 秒传 · 风控",
     "trigger": {
       "label": "工作台",
       "icon": "play"

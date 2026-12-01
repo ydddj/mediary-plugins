@@ -72,7 +72,7 @@
     {
       "id": "medinext",
       "name": "MediNext 302 播放负载与风控",
-      "version": "2.2.6",
+      "version": "2.2.7",
       "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
@@ -90,16 +90,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/medinext-2.2.6-linux-amd64.tar.gz",
-          "sha256": "71d9d913099e82e4218ae17362506ce458c7b1ecfafebc923d39975013b344d9",
-          "size": 3872323
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/medinext-2.2.7-linux-amd64.tar.gz",
+          "sha256": "8b03c0f7902e8bb9ce5f33b566961313f27557bbec9c104b876b465ebb5a6fed",
+          "size": 3869698
         }
       }
     },
     {
       "id": "mediplug",
       "name": "MediPlug 插件源与 GitHub 桥接",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediplug",
@@ -114,9 +114,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/mediplug-1.0.8-linux-amd64.tar.gz",
-          "sha256": "f7a3ca9809c857f62b5c075d1f1180162bfb8b511c6c7bb942e1ed701c90cd83",
-          "size": 3786021
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.01/mediplug-1.0.9-linux-amd64.tar.gz",
+          "sha256": "f6d58f978dc5679e7abc55b6f9baa62118d1efd16cd28f7b393e091c5ba0dddd",
+          "size": 3787520
         }
       }
     },
