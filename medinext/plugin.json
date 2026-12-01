@@ -2,7 +2,8 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.2.3",
+  "version": "2.2.4",
+  "min_mediary_version": "3.5.0",
   "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
   "runtime": {
     "entrypoint": "./plugin",
@@ -56,7 +57,7 @@
     "sections": [
       {
         "title": "原生 302 钩子与运维开关",
-        "alert": "基于 Mediary 3.4.6+ 原生 playback_hook（Unix Socket 零端口直连），播放器直接连接 Mediary 8118 端口即可生效。首次安装或升级后，请在本页勾选授予 media-service 权限并批准播放决策钩子后保存。115 扫码绑号、负载均衡池、用户风控策略与 NextEmby 数据迁移请点击插件卡片「工作台」操作。",
+        "alert": "基于 Mediary 3.5.0+ 原生 playback_hook（Unix Socket 零端口直连），播放器直接连接 Mediary 8118 端口即可生效。首次安装或升级后，请在本页勾选授予 media-service 权限并批准播放决策钩子后保存。115 扫码绑号、负载均衡池、用户风控策略与 NextEmby 数据迁移请点击插件卡片「工作台」操作。",
         "fields": [
           {
             "key": "$enabled",

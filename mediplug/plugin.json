@@ -2,8 +2,8 @@
   "api_version": 1,
   "id": "mediplug",
   "name": "MediPlug 插件源与 GitHub 桥接",
-  "version": "1.0.5",
-  "min_mediary_version": "3.4.6",
+  "version": "1.0.6",
+  "min_mediary_version": "3.5.0",
   "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
   "runtime": {
     "entrypoint": "./plugin",
@@ -16,7 +16,7 @@
     "dir": "./ui",
     "entry": "index.html",
     "title": "MediPlug 插件源与 GitHub 桥接",
-    "eyebrow": "插件源可视化管理 · 无 catalog.json 仓库自动转换 · 包规范校验与索引生成",
+    "eyebrow": "插件源管理 · 仓库桥接 · 索引校验",
     "trigger": {
       "label": "工作台",
       "icon": "edit"

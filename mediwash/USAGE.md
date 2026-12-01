@@ -1,6 +1,6 @@
-# MediWash 归档入库与权重洗版使用说明 (v3.2.2)
+# MediWash 归档入库与权重洗版使用说明 (v3.2.20)
 
-适用宿主：**Mediary v3.4.8+**（向下兼容 v3.4.6+）  
+适用宿主：**Mediary v3.5.0+**  
 定位：承接 `MediFind` / 115 转存的**全自动按评分放行/回收 + 自动调用主程序原生 `files/organize` 二级分类与重命名入库 + 新源确认后自动删旧 + 存量库精洗 + PT 主动升级**。
 
 ---
@@ -42,9 +42,9 @@
 
 ---
 
-## 四、Mediary v3.4.13+ 命名模板 `{{resourceType}}` 与 `{{webSource}}` 联动说明
+## 四、Mediary v3.5.0+ 命名模板 `{{resourceType}}` 与 `{{webSource}}` 联动说明
 
-Mediary `v3.4.13+` 已在 **PT 下载整理** 与 **内置 115 原生整理（`POST /api/plugin/open115/files/organize`）** 双链路同步注入 **`{{resourceType}}` / `{{resource_type}}`**（片源类型）与 **`{{webSource}}` / `{{web_source}}`**（流媒体平台）变量（未识别到时均为空字符串 `""`，普通 `WEB-DL` 不会误标为 `"WEB"`）：
+Mediary `v3.5.0+` 已在 **PT 下载整理** 与 **内置 115 原生整理（`POST /api/plugin/open115/files/organize`）** 双链路原生注入 **`{{resourceType}}` / `{{resource_type}}`**（片源类型）与 **`{{webSource}}` / `{{web_source}}`**（流媒体平台）变量（未识别到时均为空字符串 `""`，普通 `WEB-DL` 不会误标为 `"WEB"`）：
 
 - **推荐模板组合判空写法**：
   ```jinja2

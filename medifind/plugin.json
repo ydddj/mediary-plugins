@@ -2,8 +2,8 @@
   "api_version": 1,
   "id": "medifind",
   "name": "MediFind 网盘聚合引擎",
-  "version": "3.2.17",
-  "min_mediary_version": "3.4.6",
+  "version": "3.2.18",
+  "min_mediary_version": "3.5.0",
   "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
   "action_runtime": {
     "entrypoint": "./plugin"
@@ -20,7 +20,7 @@
     "dir": "./ui",
     "entry": "index.html",
     "title": "MediFind 网盘聚合引擎",
-    "eyebrow": "HDHive · TG · AYClub · RSS · 115 预览与中转进货工作台",
+    "eyebrow": "多源搜片 · 追更 · 115 转存",
     "trigger": {
       "label": "工作台",
       "icon": "search"
