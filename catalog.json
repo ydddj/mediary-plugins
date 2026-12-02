@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.22",
+      "version": "3.2.23",
       "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -15,7 +15,6 @@
       "permissions": [
         "catalog:read",
         "subscriptions:read",
-        "subscriptions:write",
         "media-library:read",
         "integrations:read",
         "integrations:run",
@@ -26,9 +25,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medifind-3.2.22-linux-amd64.tar.gz",
-          "sha256": "ebe35819fb5686bbd92954b24457097191b49c53dc126835056743e0ff4537f7",
-          "size": 6306338
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medifind-3.2.23-linux-amd64.tar.gz",
+          "sha256": "dd01cac016fb73051f47269518da97e9f0a5c0508845db0dd57778e952c20e63",
+          "size": 6273869
         }
       }
     },

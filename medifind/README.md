@@ -1,8 +1,9 @@
-# MediFind 网盘聚合引擎 (v3.2.22)
+# MediFind 网盘聚合引擎 (v3.2.23)
 
-面向 **Mediary 3.5.0+** 的 Rust 插件（`rusqlite` WAL 索引存储 + 纯 `action_runtime` 零常驻进程）。承担三段式媒体流水线（`medifind` 找片进货 → `mediwash` 守门整理洗版 → `medinext` 302 播放负载）中的**上游找片与转存进货**职责，同时挂载进 Mediary 原生「资源搜索」与独立可视化工作台。
+面向 **Mediary 3.5.0+** 的 Rust 插件（`rusqlite` WAL 索引存储 + 纯 `action_runtime` 零常驻进程）。在 Mediary 媒体生态中与 **`MediSubs`（智能订阅与未知年份纠偏）**、**`MediWash`（守门整理洗版）**、**`MediNext`（302 播放负载）**精准解耦分工：`MediFind` 专注**多源聚合搜片、只读订阅追更补缺、115 直链转存与 FindBOT 联动**（仅申请 9 项最小权限，**无需 `subscriptions:write`**，绝不写/改/删宿主订阅）。
 
-- **全站「未知年份」订阅自动纠偏与 RSS 源头补齐年份**：每 6 小时自动巡检全站分类为空或以 `/未知年份` 结尾的订阅（覆盖猫眼、豆瓣、影巢等第三方插件创建的订阅），待 TMDB 补齐开播日期后严格透传完整 14 字段调用 `PUT /subscriptions/:id` 安全写回二级分类（绝不触碰正常年代或手工分类，遇宿主 HTTP 403 自动降级记账并去重提醒，工作台支持「预览待纠偏 / 一键执行纠偏」）；RSS 自动建订前亦自动从 TMDB 详情（含 `seasons[].air_date` / `next_episode_to_air`）补齐有效 4 位年份。
+- **与 MediSubs 精准解耦（9 项最小权限）**：订阅创建（含豆瓣/猫眼/影巢/自定义 RSS 自动建订）与存量「未知年份」二级分类纠偏统一归口至 **`MediSubs`** 插件；`MediFind` 仅保留只读 `subscriptions:read` 用于追更补缺，RSS 渠道专注于含 115 / ED2K / Magnet 直链的自动转存与聚合搜片。
+  - **所需权限（9 项）**：`catalog:read`、`subscriptions:read`、`media-library:read`、`integrations:read`、`integrations:run`、`open115:read`、`open115:write`、`settings:read`、`notifications:send`。
 
 - **聚合搜片与 Mediary 3.5.0 原生规格徽章**：原生优先对接宿主缓存 `GET /api/plugin/tmdb/trending`（默认热门/趋势零冗余请求）与参数化 `tmdb/discover` 多维筛选、确定性库诊断过滤（`多版本 / 单DV / ISO / STRM`）与同源海报代理 `./_tmdb/image/:size/*path`（浏览器直连缓存，零 Base64 中转）；并发检索 HDHive 影巢、Telegram 频道、AYClub 与私有神盾索引，支持粘贴 `115` / `ed2k://` / `magnet:?` 秒解预览与**仅转缺集（含同集外挂字幕精准跟随）**；`resource_search`（`source_id: -10`）全面输出结构化 `parsed` 属性（`web_source`、`resolution`、`resource_type`、`resource_effect`、`video_encode`、`audio_encode`、`resource_team`、`season_episode`、`subtitle`），完整对齐 Mediary 的 **14 项边界安全片源类型词表**（`BDRemux`、`REMUX`、`UHD BluRay`、`BluRay`、`WEB-DL`、`WEBRip`、`BDRip`、`BDISO`、`BDMV`、`MiniBD`、`HDTV`、`HDRip`、`DVDRip`、`DVD`），并与旧规则打分保持完全兼容。
 - **边界安全流媒体平台（`web_source`）识别**：对齐 Mediary 3.4.8 口径，支持 Netflix (`NF`)、Amazon (`AMZN`)、Disney+ (`DSNP`)、Apple TV+ (`ATVP`)、HBO Max (`HMAX`)、Hulu (`HULU`)、Paramount+ (`PMTP`)、Peacock (`PCOK`)、iTunes (`ITUN`)、Crunchyroll (`CR`)、Bilibili (`BILI`)、爱奇艺 (`IQ`/`iQIYI`)、优酷 (`YK`/`Youku`)、腾讯视频 (`TX`/`WeTV`)、芒果TV (`MGTV`/`MangoTV`)、巴哈姆特 (`BAHA`)、KKTV (`KKTV`)、myTV SUPER (`MYTV`)、Viu (`VIU`)、friDay (`FRIDAY`) 等 20 个国际与国内/亚洲流媒体平台识别，严防普通 `WEB-DL` 误标为 `WEB` 或误伤正常英文片名，并实现全称/缩写解耦匹配。
