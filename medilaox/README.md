@@ -1,4 +1,4 @@
-# MediLaox v1.0.8 — Mediary 115 老乡文件互传插件
+# MediLaox v1.0.9 — Mediary 115 老乡文件互传插件
 
 **MediLaox** 是面向 Mediary（v3.5.0+）的原生 Rust 插件，用于在 `115.com/chat` 好友/群聊之间高效发送与接收网盘文件消息，支持大目录快速索引自动拆批、标签分流和指定目录直存，界面全面对齐 Mediary v3.5.0 Apple Liquid Glass 极简双主题与桌面/移动端响应式体验。
 

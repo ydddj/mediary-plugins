@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.21",
+      "version": "3.2.22",
       "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -26,16 +26,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medifind-3.2.21-linux-amd64.tar.gz",
-          "sha256": "217fba21d6bea872006a7f02d9177cfcab361bd7905e783f5ae1e5c9d3118592",
-          "size": 6306433
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medifind-3.2.22-linux-amd64.tar.gz",
+          "sha256": "ebe35819fb5686bbd92954b24457097191b49c53dc126835056743e0ff4537f7",
+          "size": 6306338
         }
       }
     },
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.2.29",
+      "version": "3.2.30",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -62,16 +62,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/mediwash-3.2.29-linux-amd64.tar.gz",
-          "sha256": "8f4aae6f3a90146009e3297ae32263d98d6192b8dc9a4315afa2e2dbf60817df",
-          "size": 4673271
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/mediwash-3.2.30-linux-amd64.tar.gz",
+          "sha256": "e104a3d4368933958300b982c6233914a96a0c18595270c26d14fc41df010853",
+          "size": 4670012
         }
       }
     },
     {
       "id": "medinext",
       "name": "MediNext 302 播放负载与风控",
-      "version": "2.2.8",
+      "version": "2.2.9",
       "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
@@ -89,16 +89,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medinext-2.2.8-linux-amd64.tar.gz",
-          "sha256": "e80d0833cf7dc60b3672b4a9517aa0bc3d8e4cc08c4317025a7b18409f29f002",
-          "size": 3869501
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medinext-2.2.9-linux-amd64.tar.gz",
+          "sha256": "e77bb4c23bc2ad5fd611ab8e8be3a460b33c0ccacb7e6cda365bc1a438512e55",
+          "size": 3869487
         }
       }
     },
     {
       "id": "mediplug",
       "name": "MediPlug 插件源与 GitHub 桥接",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediplug",
@@ -113,9 +113,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/mediplug-1.0.10-linux-amd64.tar.gz",
-          "sha256": "659c4845aea2f3b5068e32375cc7c926c29e00a6ebc1c86aa4b2b4e5a66c2be4",
-          "size": 3786206
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/mediplug-1.0.11-linux-amd64.tar.gz",
+          "sha256": "c1d1591f3ade47276813ebd8aabfbcbf04cdf234b25afa45c907089afd98a0ec",
+          "size": 3786607
         }
       }
     },
@@ -126,7 +126,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediLaox 115 老乡互传",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -136,9 +136,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medilaox-1.0.8-linux-amd64.tar.gz",
-          "sha256": "0e6b54c26e5d9680e8ac82f10e908c610a551080f3c7b276bf37bcfdb72521c0",
-          "size": 3525570
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medilaox-1.0.9-linux-amd64.tar.gz",
+          "sha256": "b8d52af21d779ec3e39b7c37990212715bacf870f54f75387e92779e34dbb926",
+          "size": 3526035
         }
       }
     },

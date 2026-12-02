@@ -1,4 +1,4 @@
-# MediFind 网盘聚合引擎使用说明 (v3.2.21)
+# MediFind 网盘聚合引擎使用说明 (v3.2.22)
 
 适用宿主：**Mediary v3.5.0+**（Rust + SQLite WAL 引擎 · 纯 `action_runtime` 零常驻内存）  
 核心理念：**极简 5 开关配置 · 原生复用宿主 `tmdb/trending` 趋势缓存、`tmdb/discover` 多维发现、`./_tmdb/image` 同源海报代理、离线进货与通知模版接口 · 全站跨插件「未知年份」订阅自动纠偏 · 5 页可视化工作台**
