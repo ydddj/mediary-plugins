@@ -1,4 +1,4 @@
-# MediPlug 插件源管理与 GitHub 桥接引擎 (v1.0.9)
+# MediPlug 插件源管理与 GitHub 桥接引擎 (v1.0.10)
 
 面向 **Mediary v3.5.0+** 的原生 Rust 第三方插件源可视化管理与 GitHub Releases 自动转换桥接插件（`rusqlite` WAL 持久化存储 + 轻量回环 HTTP `catalog.json` 常驻服务 + GitHub Gist 公网 HTTPS 自动托管）。
 
@@ -12,7 +12,7 @@
 - **原生「插件中心」聚合预览与扩展能力标识**：
   - 工作台实时预览宿主合并后的官方源 + 第三方源插件列表、版本对比、「可更新」状态、插件扩展能力徽章（`playback_hook (+/prefetch)`、`resource_search`、`interactive_view`、`site_adapter`、`ui`、`定时任务` 等）与兼容状态，支持一键调用宿主原生校验安装器（`POST /api/plugin-store/:id/install`）。
 - **插件发布者工具箱（对齐 v3.5.0 `.tar.gz` 与 Manifest 扩展强校验器 + `catalog.json` 生成器）**：
-  - 严格对齐 Mediary v3.5.0 安装器与扩展强校验规范：根目录 `plugin.json`、`plugin` `0755` 可执行权限、严禁包含 `config.json` 或 `data/`、解压后总大小 `<= 250 MB`、全量 31 项合法 `requested_scopes`（含 `dashboard:read` 与 v3.5.0 新增的全部权限）；
+  - 严格对齐 Mediary v3.5.0 安装器与扩展强校验规范：根目录 `plugin.json`、`plugin` `0755` 可执行权限、严禁包含 `config.json` 或 `data/`、解压后总大小 `<= 250 MB`、全量 32 项合法 `requested_scopes`（含 `dashboard:read`、`downloads:create` 与 v3.5.0 新增的全部权限）；
   - 强校验 `playback_hook`（须同时声明常驻 `runtime`，`transport=unix` 禁填 `endpoint` 且 `socket` 位于 `data/` 目录内相对非符号链接路径 / `transport=http` 本机回环 `endpoint`）、`resource_search`（须声明 `action_runtime`、`source_id <= -2`）、`interactive_view`（须声明 `action_runtime`、合法 `action`/`search_action` 与 `fields[].key`）、`site_adapter`（须声明 `action_runtime`、`sites:adapt` 权限、合法动作名与 `1~120s` 超时）、`external_actions`（须声明 `action_runtime` 与合法动作名）以及 `ui_dir`/`ui.dir` 一致性与 `ui.entry` `.html/.htm` 边界规则，并结合宿主官方源自动拦截命名空间冲突与展示索引一致性核验结果。
 
 详细操作步骤请参阅 **[使用说明 (USAGE.md)](USAGE.md)**。

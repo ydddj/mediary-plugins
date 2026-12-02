@@ -25,7 +25,7 @@
      - 根目录直接包含 `plugin.json` 与 `0755` 权限可执行文件 `plugin`；
      - 严禁包含 `config.json` 或 `data/` 运行态目录，禁止符号链接越界；
      - 解压后体积 `<= 250 MB`；
-     - `requested_scopes` 仅允许 Mediary v3.5.0 权威 31 项合法 scope（含 `dashboard:read`、`media-migration:write`、`media-cast:write`、`cookiecloud:read`、`downloader:read`、`downloads:write`、`sites:write`、`sites:adapt`、`filters:write`、`logs:read`）；
+     - `requested_scopes` 仅允许 Mediary v3.5.0 权威 32 项合法 scope（含 `dashboard:read`、`downloads:create`、`media-migration:write`、`media-cast:write`、`cookiecloud:read`、`downloader:read`、`downloads:write`、`sites:write`、`sites:adapt`、`filters:write`、`logs:read`）；
      - `playback_hook`：须同时声明常驻 `runtime`；`transport="unix"` 时不得填写 `endpoint` 且 `socket` 必须位于插件 `data/` 目录内相对非符号链接路径；`transport="http"` 时须填写不含凭据的本机回环 `endpoint` 且不得填写 `socket`；`path` 与 `timeout_ms` 合法；
      - `resource_search`：须同时声明 `action_runtime`，`source_id <= -2`，`action` / `transfer_action` 有效，`timeout_seconds` 在 `1 ~ 300` 秒合法范围内；
      - `interactive_view`：须同时声明 `action_runtime`，合法 `action` / `search_action`，`fields` 为非空数组且每项 `key` 合法无重复；
