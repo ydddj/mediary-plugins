@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medilaox",
   "name": "MediLaox 115 老乡互传",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "min_mediary_version": "3.5.0",
   "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
   "action_runtime": {
