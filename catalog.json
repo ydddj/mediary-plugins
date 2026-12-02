@@ -126,7 +126,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediLaox 115 老乡互传",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -136,9 +136,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medilaox-1.0.6-linux-amd64.tar.gz",
-          "sha256": "051de2b78c676d1f781dd435875be02c4abc3e810d351587b876eee2c96a4535",
-          "size": 3505131
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medilaox-1.0.7-linux-amd64.tar.gz",
+          "sha256": "3d77471b733f2233f7831defab27c62989e0f7ddff5f0079432ee3769d6fdb5f",
+          "size": 3518845
         }
       }
     }
