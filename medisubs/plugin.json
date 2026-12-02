@@ -1,0 +1,105 @@
+{
+  "api_version": 1,
+  "id": "medisubs",
+  "name": "MediSubs 智能订阅中心",
+  "version": "1.0.0",
+  "min_mediary_version": "3.5.0",
+  "description": "六合一智能订阅发现与追更中枢：聚合猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置 TMDB 热门发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
+  "action_runtime": {
+    "entrypoint": "./plugin"
+  },
+  "ui": {
+    "dir": "./ui",
+    "entry": "index.html",
+    "title": "MediSubs 智能订阅中心",
+    "eyebrow": "多源订阅 · 防未知年份 · 追更提醒",
+    "trigger": {
+      "label": "工作台",
+      "icon": "calendar"
+    }
+  },
+  "scheduled_actions": [
+    {
+      "action": "sync",
+      "label": "多源订阅巡检、候补转正与分类纠偏",
+      "manual": true,
+      "cron": "15 */2 * * *",
+      "timeout_seconds": 600
+    },
+    {
+      "action": "daily_remind",
+      "label": "每日追更日程与开播提醒",
+      "manual": true,
+      "cron": "30 8 * * *",
+      "timeout_seconds": 180
+    }
+  ],
+  "requested_scopes": [
+    "catalog:read",
+    "filters:read",
+    "subscriptions:read",
+    "subscriptions:write",
+    "notifications:send",
+    "settings:read"
+  ],
+  "auto_grant_scopes": false,
+  "settings_schema": {
+    "sections": [
+      {
+        "title": "基础开关",
+        "alert": "猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势、自定义订阅 RSS、公共过滤规则、待定档候补队列与 TMDB 热门发现均请在插件卡片点击「工作台」配置管理。系统代理已自动复用 Mediary 宿主配置。",
+        "fields": [
+          {
+            "key": "$enabled",
+            "type": "switch",
+            "label": "启用插件",
+            "default": false
+          },
+          {
+            "key": "auto_subscribe",
+            "type": "switch",
+            "label": "定时运行启用的自动订阅源",
+            "help": "按各源独立周期自动抓取猫眼、豆瓣、影巢与自定义 RSS，并经防未知年份校验与待定档候补队列入库",
+            "default": true
+          },
+          {
+            "key": "auto_fix_unknown_year",
+            "type": "switch",
+            "label": "自动纠偏全站「未知年份」订阅分类",
+            "help": "每 6 小时兜底巡检全站二级分类为空或以「未知年份」结尾的订阅，TMDB 补齐日期后自动安全写回",
+            "default": true
+          },
+          {
+            "key": "notify",
+            "type": "switch",
+            "label": "推送合并订阅摘要与追更提醒",
+            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通知渠道",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  "data_view": {
+    "title": "MediSubs 智能订阅与追更记录",
+    "file": "data/dashboard.json",
+    "item_label": "执行记录",
+    "summary": [
+      { "key": "enabled_sources", "label": "启用订阅源" },
+      { "key": "deferred_waiting", "label": "待定档候补" },
+      { "key": "subscribed_total", "label": "累计新增订阅" },
+      { "key": "promoted_total", "label": "候补转正" },
+      { "key": "blacklist_count", "label": "全局黑名单" },
+      { "key": "last_result", "label": "最近状态" }
+    ],
+    "fields": [
+      { "key": "title", "label": "影视 / 任务", "primary": true },
+      { "key": "source", "label": "来源" },
+      { "key": "action", "label": "动作" },
+      { "key": "category", "label": "二级分类" },
+      { "key": "status", "label": "状态" },
+      { "key": "detail", "label": "说明" },
+      { "key": "updated_at", "label": "时间" }
+    ]
+  }
+}
