@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medifind",
   "name": "MediFind 网盘聚合引擎",
-  "version": "3.2.20",
+  "version": "3.2.21",
   "min_mediary_version": "3.5.0",
   "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
   "action_runtime": {
@@ -79,6 +79,13 @@
             "type": "switch",
             "label": "订阅联动自动追更补缺",
             "help": "定时对比 Mediary 订阅与媒体库缺集，自动检索多源网盘资源、择优转存并重试 115 审核中队列",
+            "default": true
+          },
+          {
+            "key": "auto_fix_unknown_year_category",
+            "type": "switch",
+            "label": "自动纠偏「未知年份」订阅分类",
+            "help": "每 6 小时巡检全站分类为空或以「未知年份」结尾的订阅（覆盖猫眼/豆瓣/影巢等插件创建的订阅），待 TMDB 补齐开播日期后自动写回二级分类；绝不修改正常年代或手工分类",
             "default": true
           },
           {
