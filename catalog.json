@@ -148,7 +148,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediSubs 智能订阅中心",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "六合一智能订阅发现与追更中枢：聚合猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置 TMDB 热门发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -162,9 +162,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/medisubs-1.0.3-linux-amd64.tar.gz",
-          "sha256": "6afb4be571b6bb5bbba15973e37fac6793ccc203871342769541b6c4d7e6b9cd",
-          "size": 3579015
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medisubs-1.0.4-linux-amd64.tar.gz",
+          "sha256": "c924523d0b4cfd631b0fb1d100c2457f4ea7e5c634a7f21263c4e92d389ba991",
+          "size": 3612860
         }
       }
     }
