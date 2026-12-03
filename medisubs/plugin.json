@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medisubs",
   "name": "MediSubs 智能订阅中心",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "min_mediary_version": "3.5.0",
   "description": "六合一智能订阅发现与追更中枢：聚合猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置 TMDB 热门发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
   "action_runtime": {
@@ -21,14 +21,14 @@
   "scheduled_actions": [
     {
       "action": "sync",
-      "label": "多源订阅巡检、候补转正与分类纠偏",
+      "label": "订阅巡检",
       "manual": true,
       "cron": "15 */2 * * *",
       "timeout_seconds": 600
     },
     {
       "action": "daily_remind",
-      "label": "每日追更日程与开播提醒",
+      "label": "追更提醒",
       "manual": true,
       "cron": "30 8 * * *",
       "timeout_seconds": 180
@@ -85,18 +85,15 @@
     "file": "data/dashboard.json",
     "item_label": "执行记录",
     "summary": [
-      { "key": "enabled_sources", "label": "启用订阅源" },
-      { "key": "deferred_waiting", "label": "待定档候补" },
-      { "key": "subscribed_total", "label": "累计新增订阅" },
+      { "key": "enabled_sources", "label": "订阅源" },
+      { "key": "deferred_waiting", "label": "待定档" },
+      { "key": "subscribed_total", "label": "累计订阅" },
       { "key": "promoted_total", "label": "候补转正" },
-      { "key": "blacklist_count", "label": "全局黑名单" },
-      { "key": "last_result", "label": "最近状态" }
+      { "key": "blacklist_count", "label": "黑名单" }
     ],
     "fields": [
-      { "key": "title", "label": "影视 / 任务", "primary": true },
+      { "key": "title", "label": "影视", "primary": true },
       { "key": "source", "label": "来源" },
-      { "key": "action", "label": "动作" },
-      { "key": "category", "label": "二级分类" },
       { "key": "status", "label": "状态" },
       { "key": "detail", "label": "说明" },
       { "key": "updated_at", "label": "时间" }

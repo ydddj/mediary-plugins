@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.2.12",
+  "version": "2.2.13",
   "min_mediary_version": "3.5.0",
   "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
   "runtime": {
@@ -40,14 +40,14 @@
   "scheduled_actions": [
     {
       "action": "tick",
-      "label": "会话校准、到期停用与转存配额清理",
+      "label": "会话配额校准",
       "manual": true,
       "cron": "*/15 * * * *",
       "timeout_seconds": 300
     },
     {
       "action": "health_check",
-      "label": "115 号池存活检测与 405 冷却恢复",
+      "label": "115 号池探活",
       "manual": true,
       "cron": "0 */4 * * *",
       "timeout_seconds": 180
@@ -89,17 +89,14 @@
     "item_label": "播放记录",
     "summary": [
       { "key": "mode_summary", "label": "钩子状态" },
-      { "key": "lb_healthy", "label": "可用负载号" },
+      { "key": "lb_healthy", "label": "可用号池" },
       { "key": "managed_users", "label": "纳管用户" },
       { "key": "active_streams", "label": "当前并发" },
-      { "key": "cached_links", "label": "有效直链缓存" },
-      { "key": "plays_24h", "label": "24h 调度次数" }
+      { "key": "plays_24h", "label": "24h调度" }
     ],
     "fields": [
-      { "key": "title", "label": "媒体/文件", "primary": true },
+      { "key": "title", "label": "媒体", "primary": true },
       { "key": "username", "label": "用户" },
-      { "key": "route", "label": "调度通道" },
-      { "key": "provider", "label": "出流账号" },
       { "key": "status", "label": "结果" },
       { "key": "detail", "label": "说明" },
       { "key": "updated_at", "label": "时间" }

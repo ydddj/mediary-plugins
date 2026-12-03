@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "mediwash",
   "name": "MediWash 归档入库与权重洗版",
-  "version": "3.2.34",
+  "version": "3.2.35",
   "min_mediary_version": "3.5.0",
   "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
   "action_runtime": {
@@ -39,21 +39,21 @@
   "scheduled_actions": [
     {
       "action": "tick",
-      "label": "中转守门入库、删旧核验与 PT 巡检",
+      "label": "归档洗版巡检",
       "manual": true,
       "cron": "*/2 * * * *",
       "timeout_seconds": 300
     },
     {
       "action": "scan_library",
-      "label": "存量库后台续扫与批量清理",
+      "label": "存量库精洗",
       "manual": true,
       "cron": "7-59/10 * * * *",
       "timeout_seconds": 180
     },
     {
       "action": "sync_rules",
-      "label": "同步远程规则订阅",
+      "label": "同步评分规则",
       "manual": true,
       "cron": "12 */6 * * *",
       "timeout_seconds": 90
@@ -109,15 +109,12 @@
     "summary": [
       { "key": "media_history_count", "label": "媒体历史" },
       { "key": "staging_pending", "label": "待处理" },
-      { "key": "awaiting_cleanup", "label": "待核验删旧" },
-      { "key": "lib_suggestions", "label": "存量拟清理" },
-      { "key": "categories_synced", "label": "同步分类" },
-      { "key": "last_result", "label": "最近任务状态" }
+      { "key": "awaiting_cleanup", "label": "待删旧" },
+      { "key": "lib_suggestions", "label": "拟清理" },
+      { "key": "categories_synced", "label": "同步分类" }
     ],
     "fields": [
-      { "key": "title", "label": "媒体/文件", "primary": true },
-      { "key": "kind", "label": "通道" },
-      { "key": "slot", "label": "分类/槽位" },
+      { "key": "title", "label": "媒体", "primary": true },
       { "key": "action", "label": "动作" },
       { "key": "status", "label": "状态" },
       { "key": "detail", "label": "说明" },

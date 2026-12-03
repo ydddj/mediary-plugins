@@ -1,4 +1,4 @@
-# MediFind 网盘聚合引擎使用说明 (v3.2.25)
+# MediFind 网盘聚合引擎使用说明 (v3.2.26)
 
 适用宿主：**Mediary v3.5.0+**（Rust + SQLite WAL 引擎 · 纯 `action_runtime` 零常驻内存）  
 核心理念：**聚合 TG 频道 / HDHive 影巢 / AYClub 多源网盘搜片 · 订阅追更 · 115 选集转存 · 私有神盾索引 · FindBOT 联动 · 9 项最小权限（RSS 订阅创建与未知年份分类纠偏已统一归口至 `MediSubs`）**

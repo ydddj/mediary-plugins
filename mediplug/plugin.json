@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "mediplug",
   "name": "MediPlug 插件源与 GitHub 桥接",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "min_mediary_version": "3.5.0",
   "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
   "runtime": {
@@ -31,21 +31,21 @@
   "scheduled_actions": [
     {
       "action": "tick",
-      "label": "同步 GitHub Releases 仓库与刷新本地桥接源",
+      "label": "同步仓库",
       "manual": true,
       "cron": "18 */2 * * *",
       "timeout_seconds": 180
     },
     {
       "action": "health_check",
-      "label": "巡检宿主插件源连通性与可更新提示",
+      "label": "巡检插件源",
       "manual": true,
       "cron": "5 */6 * * *",
       "timeout_seconds": 120
     },
     {
       "action": "auto_update",
-      "label": "自动更新已安装插件（含自我更新）",
+      "label": "检查更新",
       "manual": true,
       "cron": "30 */4 * * *",
       "timeout_seconds": 300
@@ -93,17 +93,14 @@
     "file": "data/dashboard.json",
     "item_label": "桥接记录",
     "summary": [
-      { "key": "bridge_status", "label": "本地桥接服务" },
+      { "key": "bridge_status", "label": "本地桥接" },
       { "key": "host_sources", "label": "宿主插件源" },
-      { "key": "github_repos", "label": "GitHub 转换仓" },
+      { "key": "github_repos", "label": "转换仓库" },
       { "key": "bridged_plugins", "label": "已转换插件" },
-      { "key": "updates_available", "label": "可更新插件" },
-      { "key": "last_result", "label": "最近同步状态" }
+      { "key": "updates_available", "label": "可更新" }
     ],
     "fields": [
-      { "key": "title", "label": "仓库 / 插件源", "primary": true },
-      { "key": "source", "label": "来源类型" },
-      { "key": "version", "label": "版本 / 数量" },
+      { "key": "title", "label": "插件源/仓库", "primary": true },
       { "key": "action", "label": "动作" },
       { "key": "status", "label": "状态" },
       { "key": "detail", "label": "说明" },

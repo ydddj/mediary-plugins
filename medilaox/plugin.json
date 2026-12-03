@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medilaox",
   "name": "MediLaox 115 老乡互传",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "min_mediary_version": "3.5.0",
   "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
   "action_runtime": {
@@ -55,14 +55,11 @@
       { "key": "active_account", "label": "当前账号" },
       { "key": "send_count", "label": "发送记录" },
       { "key": "receive_count", "label": "接收记录" },
-      { "key": "active_jobs", "label": "运行中任务" },
-      { "key": "last_result", "label": "最近状态" }
+      { "key": "active_jobs", "label": "运行任务" }
     ],
     "fields": [
-      { "key": "title", "label": "路径 / 消息", "primary": true },
+      { "key": "title", "label": "内容", "primary": true },
       { "key": "kind", "label": "类型" },
-      { "key": "contact", "label": "联系人 / 群" },
-      { "key": "account", "label": "账号" },
       { "key": "status", "label": "状态" },
       { "key": "detail", "label": "说明" },
       { "key": "updated_at", "label": "时间" }

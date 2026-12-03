@@ -1,4 +1,4 @@
-# MediFind 网盘聚合引擎 (v3.2.25)
+# MediFind 网盘聚合引擎 (v3.2.26)
 
 面向 **Mediary 3.5.0+** 的 Rust 插件（`rusqlite` WAL 索引存储 + 纯 `action_runtime` 零常驻进程）。聚合 **Telegram 频道、HDHive 影巢与 AYClub** 多源网盘搜片，在 Mediary 生态中与 **`MediSubs`（智能订阅与未知年份纠偏）**、**`MediWash`（守门整理洗版）**、**`MediNext`（302 播放负载）**精准解耦分工：`MediFind` 专注**多源聚合搜片、只读订阅追更补缺、115 选集转存、私有神盾索引与 FindBOT 联动**（仅申请 9 项最小权限，**无需 `subscriptions:write`**，绝不写/改/删宿主订阅）。
 
