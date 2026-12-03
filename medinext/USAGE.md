@@ -1,11 +1,12 @@
-# MediNext 使用说明 (v2.2.14)
+# MediNext 使用说明 (v2.2.15)
 
 ## 1. 安装与权限审批（Mediary 3.5.0+）
 
-1. 将打包产物 `dist/medinext-2.2.14-linux-amd64.tar.gz` 在 Mediary「**插件中心**」上传安装（或覆盖升级）。
+1. 将打包产物 `dist/medinext-2.2.15-linux-amd64.tar.gz` 在 Mediary「**插件中心**」上传安装（或覆盖升级）。
 2. 点击 **MediNext** 卡片上的「**配置**」：
    - 勾选授予所需权限（重点包含 `media-service:read` 与高权限 `media-service:write`）；
    - 开启「**启用插件**」与「**批准播放决策钩子 (`playback_hook_approved`)**」后点击保存（注：插件每次升级版本后，Mediary 会自动重置播放钩子批准开关以确保安全，需重新保存一次确认）。
+   - **若当前宿主前端配置页未显示「批准播放决策钩子」开关**（如 Mediary v3.5.0–3.5.2）：请编辑宿主机 `<mediary配置目录>/plugins/medinext/config.json`，将 `"playback_hook_approved": true`（并确认 `"enabled": true`、`"pending_scope_approval": false`）后重启 Mediary 容器即可立即生效。
 3. **播放器直连**：无需映射任何额外端口，所有客户端（Infuse / SenPlayer / VidHub / Yamby / Forward / Filmly 等）直接连接 Mediary 原生 **`8118`** 端口即可享受多号 302 负载均衡与观影风控。
 
 ## 2. 从 NextEmby 一键迁移
