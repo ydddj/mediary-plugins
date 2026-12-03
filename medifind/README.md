@@ -1,8 +1,8 @@
-# MediFind 网盘聚合引擎 (v3.2.23)
+# MediFind 网盘聚合引擎 (v3.2.24)
 
-面向 **Mediary 3.5.0+** 的 Rust 插件（`rusqlite` WAL 索引存储 + 纯 `action_runtime` 零常驻进程）。在 Mediary 媒体生态中与 **`MediSubs`（智能订阅与未知年份纠偏）**、**`MediWash`（守门整理洗版）**、**`MediNext`（302 播放负载）**精准解耦分工：`MediFind` 专注**多源聚合搜片、只读订阅追更补缺、115 直链转存与 FindBOT 联动**（仅申请 9 项最小权限，**无需 `subscriptions:write`**，绝不写/改/删宿主订阅）。
+面向 **Mediary 3.5.0+** 的 Rust 插件（`rusqlite` WAL 索引存储 + 纯 `action_runtime` 零常驻进程）。聚合 **Telegram 频道、HDHive 影巢与 AYClub** 多源网盘搜片，在 Mediary 生态中与 **`MediSubs`（智能订阅与未知年份纠偏）**、**`MediWash`（守门整理洗版）**、**`MediNext`（302 播放负载）**精准解耦分工：`MediFind` 专注**多源聚合搜片、只读订阅追更补缺、115 选集转存、私有神盾索引与 FindBOT 联动**（仅申请 9 项最小权限，**无需 `subscriptions:write`**，绝不写/改/删宿主订阅）。
 
-- **与 MediSubs 精准解耦（9 项最小权限）**：订阅创建（含豆瓣/猫眼/影巢/自定义 RSS 自动建订）与存量「未知年份」二级分类纠偏统一归口至 **`MediSubs`** 插件；`MediFind` 仅保留只读 `subscriptions:read` 用于追更补缺，RSS 渠道专注于含 115 / ED2K / Magnet 直链的自动转存与聚合搜片。
+- **与 MediSubs 精准解耦（9 项最小权限）**：RSS 自动创建 Mediary 订阅（含豆瓣/猫眼/影巢等全站订阅）与存量「未知年份」二级分类纠偏已统一归口至 **`MediSubs`** 插件；`MediFind` 仅保留只读 `subscriptions:read` 用于缺集追更，工作台内可选 RSS 直链源仅用于提取内嵌 115 / ED2K / Magnet 分享链接自动转存与聚合搜片。
   - **所需权限（9 项）**：`catalog:read`、`subscriptions:read`、`media-library:read`、`integrations:read`、`integrations:run`、`open115:read`、`open115:write`、`settings:read`、`notifications:send`。
 
 - **聚合搜片与 Mediary 3.5.0 原生规格徽章**：原生优先对接宿主缓存 `GET /api/plugin/tmdb/trending`（默认热门/趋势零冗余请求）与参数化 `tmdb/discover` 多维筛选、确定性库诊断过滤（`多版本 / 单DV / ISO / STRM`）与同源海报代理 `./_tmdb/image/:size/*path`（浏览器直连缓存，零 Base64 中转）；并发检索 HDHive 影巢、Telegram 频道、AYClub 与私有神盾索引，支持粘贴 `115` / `ed2k://` / `magnet:?` 秒解预览与**仅转缺集（含同集外挂字幕精准跟随）**；`resource_search`（`source_id: -10`）全面输出结构化 `parsed` 属性（`web_source`、`resolution`、`resource_type`、`resource_effect`、`video_encode`、`audio_encode`、`resource_team`、`season_episode`、`subtitle`），完整对齐 Mediary 的 **14 项边界安全片源类型词表**（`BDRemux`、`REMUX`、`UHD BluRay`、`BluRay`、`WEB-DL`、`WEBRip`、`BDRip`、`BDISO`、`BDMV`、`MiniBD`、`HDTV`、`HDRip`、`DVDRip`、`DVD`），并与旧规则打分保持完全兼容。

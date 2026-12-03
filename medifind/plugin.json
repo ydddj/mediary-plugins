@@ -2,9 +2,9 @@
   "api_version": 1,
   "id": "medifind",
   "name": "MediFind 网盘聚合引擎",
-  "version": "3.2.23",
+  "version": "3.2.24",
   "min_mediary_version": "3.5.0",
-  "description": "聚合TG、影巢、AYClub与RSS多源搜片，支持订阅追更、115选集转存与FindBOT联动。",
+  "description": "聚合 TG 频道、影巢与 AYClub 多源网盘搜片，支持订阅追更、115 选集转存、私有神盾索引与 FindBOT 联动。",
   "action_runtime": {
     "entrypoint": "./plugin"
   },
@@ -65,7 +65,7 @@
     "sections": [
       {
         "title": "基础开关",
-        "alert": "所有资源渠道（Telegram 频道、HDHive、AYClub、RSS）、初筛规则、115 中转目录分流与私有神盾索引请在插件卡片点「工作台」操作。115 凭证、FlowLink 与系统代理已自动复用 Mediary 宿主配置。",
+        "alert": "所有资源渠道（Telegram 频道、HDHive 影巢、AYClub）、初筛规则、115 中转目录分流与私有神盾索引请在插件卡片点「工作台」操作。115 凭证、FlowLink 与系统代理已自动复用 Mediary 宿主配置。",
         "fields": [
           {
             "key": "$enabled",
