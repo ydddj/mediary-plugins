@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.27",
+      "version": "3.2.28",
       "description": "聚合 TG 频道、影巢与 AYClub 多源网盘搜片，支持订阅追更、115 选集转存、私有神盾索引与 FindBOT 联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -25,16 +25,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medifind-3.2.27-linux-amd64.tar.gz",
-          "sha256": "07f916bd8eb06ef2610f53c8c546006d9037fe24538bcf4eafaaf115dc64e099",
-          "size": 6294196
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medifind-3.2.28-linux-amd64.tar.gz",
+          "sha256": "2d23201943e8a9c926ff7134115ef08d2c34201a2e086b8f7f96faa9eef21a20",
+          "size": 6307727
         }
       }
     },
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.2.36",
+      "version": "3.2.37",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -61,9 +61,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/mediwash-3.2.36-linux-amd64.tar.gz",
-          "sha256": "d6c4962b86fc65ca468e08a3ece191314a23eed71a9dea4c644ad0dbfa7253d8",
-          "size": 4713573
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/mediwash-3.2.37-linux-amd64.tar.gz",
+          "sha256": "35b8a5934d05092dd87c143d6f53bcbf3913b4c49823ca988e766d4eae2b743a",
+          "size": 4716646
         }
       }
     },
@@ -148,7 +148,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediSubs 智能订阅中心",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "description": "六合一智能订阅发现与追更中枢：聚合猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置 TMDB 热门发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -162,9 +162,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medisubs-1.0.10-linux-amd64.tar.gz",
-          "sha256": "ddb3100c5c0c950e26603f842c94ebb9977b8750d21213fe5e7d9e04f81225d9",
-          "size": 3655378
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medisubs-1.0.11-linux-amd64.tar.gz",
+          "sha256": "0aaf6f7f42590b666a453bc293f6b7263b29b9c0b07b046acc17dfc102d7a811",
+          "size": 3660238
         }
       }
     }

@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medifind",
   "name": "MediFind 网盘聚合引擎",
-  "version": "3.2.27",
+  "version": "3.2.28",
   "min_mediary_version": "3.5.0",
   "description": "聚合 TG 频道、影巢与 AYClub 多源网盘搜片，支持订阅追更、115 选集转存、私有神盾索引与 FindBOT 联动。",
   "action_runtime": {
