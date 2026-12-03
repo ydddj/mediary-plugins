@@ -97,7 +97,7 @@
     {
       "id": "mediplug",
       "name": "MediPlug 插件源与 GitHub 桥接",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediplug",
@@ -112,9 +112,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.02/mediplug-1.1.1-linux-amd64.tar.gz",
-          "sha256": "ccf93f0badc75aa4965569bc7c1c2f289e71adf1fd3ae55d11c65b5115a6fc2f",
-          "size": 3893020
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/mediplug-1.1.2-linux-amd64.tar.gz",
+          "sha256": "81d6619aae74caf04db95b916c58ac6896ce36acda0650d278e0f23bae10592d",
+          "size": 3881043
         }
       }
     },

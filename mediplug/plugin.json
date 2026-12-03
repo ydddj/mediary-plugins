@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "mediplug",
   "name": "MediPlug 插件源与 GitHub 桥接",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "min_mediary_version": "3.5.0",
   "description": "可视化管理第三方插件源，自动桥接 GitHub 仓库至插件中心，内置包规范校验。",
   "runtime": {
