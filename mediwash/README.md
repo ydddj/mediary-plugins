@@ -1,4 +1,4 @@
-# MediWash 归档入库与权重洗版引擎 (v3.2.37)
+# MediWash 归档入库与权重洗版引擎 (v3.2.38)
 
 面向 **Mediary v3.5.0+** 的 Rust 115 监控目录自动归档入库与双引擎权重洗版插件（`rusqlite` WAL 瘦身存储 + 纯 `action_runtime` 零常驻进程）。
 
