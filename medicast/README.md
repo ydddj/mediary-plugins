@@ -1,8 +1,10 @@
-# MediCast 演职员中文化引擎 (v1.0.1)
+# MediCast 演职员中文化引擎 (v1.0.2)
 
 面向 Mediary（`v3.5.5+` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
 
-> **v1.0.1 兼容模式说明**：针对 `Mediary v3.5.6` 插件 Token 未放行 `/api/media-service/libraries` 与 `/api/media-service/items/:id/cast` 的路由边界，插件主路径已切换至白名单路由 `GET /api/plugin/library/items?provider=internal`、`GET /api/plugin/media-cast/pending`、`GET /api/plugin/tmdb/credits/:media_type/:id` 与 `PUT /api/plugin/media-cast/:id?force=true`（空头像序列化为 `null` 以配合宿主 `COALESCE` 保护原头像），并保留自动无缝升级能力。
+> **v1.0.2 优化与兼容说明**：
+> - **大库毫秒搜片**：单片试译预览的文本搜片优先走 `GET /api/search/tmdb` 获取前 10 个候选 TMDB ID，再通过 `GET /api/plugin/library/items?provider=internal&tmdb_id=<id>` 做 `O(1)` 索引直查，彻底消除 5 万+ 大库顺序翻页扫描上限；若按本地路径或无 TMDB 标题搜片未命中则自动平滑回退有界扫描。
+> - **v3.5.6 白名单兼容模式**：主路径使用 `GET /api/plugin/library/items?provider=internal`、`GET /api/plugin/media-cast/pending`、`GET /api/plugin/tmdb/credits/:media_type/:id` 与 `PUT /api/plugin/media-cast/:id?force=true`（空头像序列化为 `null` 以配合宿主 `COALESCE` 保护原头像），并保留自动无缝升级能力。
 
 ## 核心特性
 
