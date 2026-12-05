@@ -1,6 +1,8 @@
-# MediCast 演职员中文化引擎
+# MediCast 演职员中文化引擎 (v1.0.1)
 
-面向 Mediary（`v3.5.5+`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
+面向 Mediary（`v3.5.5+` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
+
+> **v1.0.1 兼容模式说明**：针对 `Mediary v3.5.6` 插件 Token 未放行 `/api/media-service/libraries` 与 `/api/media-service/items/:id/cast` 的路由边界，插件主路径已切换至白名单路由 `GET /api/plugin/library/items?provider=internal`、`GET /api/plugin/media-cast/pending`、`GET /api/plugin/tmdb/credits/:media_type/:id` 与 `PUT /api/plugin/media-cast/:id?force=true`（空头像序列化为 `null` 以配合宿主 `COALESCE` 保护原头像），并保留自动无缝升级能力。
 
 ## 核心特性
 
