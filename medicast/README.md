@@ -1,10 +1,12 @@
-# MediCast 演职员中文化引擎 (v1.0.2)
+# MediCast 演职员中文化引擎 (v1.0.3)
 
 面向 Mediary（`v3.5.5+` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
 
-> **v1.0.2 优化与兼容说明**：
-> - **大库毫秒搜片**：单片试译预览的文本搜片优先走 `GET /api/search/tmdb` 获取前 10 个候选 TMDB ID，再通过 `GET /api/plugin/library/items?provider=internal&tmdb_id=<id>` 做 `O(1)` 索引直查，彻底消除 5 万+ 大库顺序翻页扫描上限；若按本地路径或无 TMDB 标题搜片未命中则自动平滑回退有界扫描。
-> - **v3.5.6 白名单兼容模式**：主路径使用 `GET /api/plugin/library/items?provider=internal`、`GET /api/plugin/media-cast/pending`、`GET /api/plugin/tmdb/credits/:media_type/:id` 与 `PUT /api/plugin/media-cast/:id?force=true`（空头像序列化为 `null` 以配合宿主 `COALESCE` 保护原头像），并保留自动无缝升级能力。
+> **v1.0.3 全面加固亮点**：
+> - **宿主相对图片代理 + 裂图兜底**：工作台海报与头像统一经 `./_tmdb/image/{w342|w185}/<file>` 渲染并严格校验文件名防穿越；Mode B2 自动用 `/search/tmdb` 回填内置库空白封面；外部推送通知保持完整 HTTPS 封面图。
+> - **兼容模式覆盖写入与角色引导**：`tmdb_credits` 基线已带中文演员名时仍允许「同步覆盖中文演职员」（`can_apply`），未开 L3 时清晰标注英文角色 `需启用L3`。
+> - **精确 `start` 游标 + 冷却接续 + 并发锁**：批处理采用 `BEGIN IMMEDIATE` 互斥锁与精确偏移量游标（满批截断不漏扫、冷却空转自动接续存量）。
+> - **AI 与缓存加固**：L1/L2 临时网络异常绝不污染 7 天 `miss` 负缓存；AI 成功后才扣配额、400/422 自动降级跳过 `response_format`、15 分钟预览→应用指纹复用、单部 `max_cast_per_item` 上限保留龙套不删减、`probe_libraries` 10 分钟缓存、工作台新增 `ui_test_ai` / 防连点锁 / 二次确认弹窗 / 清空代理 / 行内纠偏锁定 / 移动端短标题。
 
 ## 核心特性
 
