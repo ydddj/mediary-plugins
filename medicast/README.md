@@ -1,15 +1,12 @@
-# MediCast 演职员中文化引擎 (v1.1.0)
+# MediCast 演职员中文化引擎 (v1.1.1)
 
 面向 Mediary（`v3.5.7+` 全量原生闭环，向下兼容 `v3.5.5` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
 
-> **v1.1.0 里程碑亮点（全面接入 Mediary v3.5.7 官方 `/api/plugin/*` 全量原生闭环）**：
-> - **彻底告别 `/api/media-service/*` 401，零新增权限（6 项 `requested_scopes` 不变）**：
->   - 媒体库枚举主路径切换为 `GET /api/plugin/library/libraries`，真实展示全部媒体库名称、条目数与 `metadata_source`，`local_only` 库硬性禁用跳过；
->   - 现网演职员读取主路径切换为 `GET /api/plugin/media-cast/:id`（`cast_source = "host_cast"`），完整保留库内已有中文演员名、本地 NFO 导演/制片人成员、头像与简介，实现真正无损增量写入（`can_apply == has_changes`）与原样回滚；
->   - 全量存量电影与剧集统一走 `GET /api/plugin/library/items?provider=internal&item_type=movie|series`（严格不传冲突的 `media_type=tv`），原生解锁全库 2 万+ 存量剧集根条目搜索与双游标渐进调度；
->   - 配合 `v3.5.7` 的 `PUT /api/plugin/media-cast/:id?force=true` 真正支持非 `local_only` 存量条目覆盖写，同时保留 `saved: false / builtin: true` 严格校验、批处理自动熔断止损与旧版 `v3.5.5/v3.5.6` 404 优雅降级兼容模式。
-> - **升级即生效**：`KV_LIB_PROBE_CACHE` 纳入插件版本号与 Schema 校验，升级至 `v1.1.0` 后立即重探 `/api/plugin/library/libraries` 自动切换至全量原生模式。
-> - **L3 角色精译剧情语境注入**：按需拉取 `GET /api/search/tmdb/details` 中文 `overview`（360 字截断），精准译出国产新剧拼音角色名（如 `Tang Jinze → 唐晋责`、`Yang Jingya → 杨静雅`）。
+> **v1.1.1 亮点（4 层角色名精准中文化与防拼音幻觉机制）**：
+> - **权威事实源锚定（`Wikidata P4983/P4947 → zhwiki` 中文维基演员表）**：按 TMDB ID 精准定位中文维基页面，自动提取并清洗繁转简「演员表 / 领衔主演 / 角色介绍」段落（≤1,600 字，按 `(media_type, tmdb_id)` 缓存 24 小时，仅在 L3 有待译角色时按需查询），彻底解决国产新剧如《谷雨》`Cheng Tian Bao → 程天豹` 同音字盲猜问题。
+> - **L3 角色附带对应演员名 + 严格事实优先级**：角色请求升级为 `{actor, character}` 结构，Prompt 严格按「中文维基演员表 → TMDB 剧情简介 → 演员语境」执行，无把握拼音宁可省略也不生造同音字。
+> - **华语拼音保守护栏开关（默认开启）**：新增 `skip_ungrounded_pinyin_chars`，对华语作品/演员的纯汉语拼音角色在缺乏权威中文佐证时不送 L3 盲猜，直接标为琥珀色 `拼音待核实`（完整放行 `Doctor Cotter`/`William Lee` 等外文角色）。
+> - **预览表原地「改角色」并直接落库**：每行正数 ID 演员支持点击「改角色」弹窗原地修正角色译名，点击「一键应用写入」即携带 `character_overrides` 直接写入宿主。
 
 ## 核心特性
 
