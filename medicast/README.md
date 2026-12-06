@@ -1,12 +1,11 @@
-# MediCast 演职员中文化引擎 (v1.0.5)
+# MediCast 演职员中文化引擎 (v1.0.6)
 
 面向 Mediary（`v3.5.5+` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
 
-> **v1.0.5 实盘止损与配置统一亮点**：
-> - **严格校验 `PUT` 返回体 `saved` / `builtin` + 自动熔断止损**：写回接口显式解析宿主 JSON 响应，遇 `saved: false` 或 `builtin: true`（如 `Mediary v3.5.6` 对已同步存量条目的内置保护）绝不误报成功、不标 `written`、立即清理预备份、不标已回滚；后台批处理命中拦截自动熔断冻结游标，彻底杜绝空烧 AI 配额。
-> - **`dry_run` 迁至宿主 `settings_schema` 单一真相源**：与 `MediWash` 对齐，在插件卡片「配置 → 仅预览模式（干跑）」统一开关定时任务干跑，工作台改为只读状态横幅与徽标并保留手动一次性试跑/写入按钮。
-> - **`/media-cast/pending` 游标翻页**：支持 `(after_at, after_id)` 自动翻页拉取（最多 5 页 / 1,000 条），消除 200 条截断。
-> - **安全提示增强**：回滚确认弹窗显式提醒宿主 `media_people` 全局跨片共享影响；`translate_biography` 开关增补大库高 Token 消耗醒目警示。
+> **v1.0.6 亮点（L3 角色精译剧情简介上下文注入）**：
+> - **按需拉取 TMDB 中文剧情简介（`overview`）**：仅在启用 L3 且存在待译角色名时调用 `GET /api/search/tmdb/details?id=<tmdb_id>&media_type=<movie|tv>`（安全逐层解包 `data -> details -> root`、合并空白并按 Unicode 字符安全截断至 360 字；未开 L3 或无待译角色零额外请求，任意失败静默降级不阻断翻译）。
+> - **根治国产新剧拼音角色名与海外新片盲猜幻觉**：自动将中文 `overview` 与补全后的 `original_title` 注入 L3 请求上下文，并在 System Prompt 明确约束优先严格采用剧情简介中的准确中文角色名（如 `Tang Jinze → 唐晋责`、`Yang Jingya → 杨静雅`），严禁生造同音字或附带双语括号。
+> - **延续 v1.0.5 全部止损与配置统一能力**：`PUT` `saved: false / builtin: true` 严格校验与批处理自动熔断止损、`dry_run` 归宿插件卡片 `settings_schema` 单一真相源、`pending` `(after_at, after_id)` 游标翻页、回滚跨片共享警示。
 
 ## 核心特性
 

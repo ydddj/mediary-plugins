@@ -151,7 +151,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediCast 演职员中文化引擎",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "三层渐进式演职员中文化引擎：融合 TMDB 中文别名与纯 Rust 繁转简（L1）、Wikidata P4985 精准反查（L2）、OpenAI 兼容整片批量角色/长尾演员精译（L3）与全局人物词典永久复用，支持单片试译预览、快照一键回滚与安全边界保护。",
       "api_version": 1,
       "min_mediary_version": "3.5.5",
@@ -165,9 +165,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.06/medicast-1.0.5-linux-amd64.tar.gz",
-          "sha256": "a5cc3a6f9559b7c1c37a1aeae91672065401c237376fa663c3a274007d3b73f8",
-          "size": 3431031
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.06/medicast-1.0.6-linux-amd64.tar.gz",
+          "sha256": "c28b41eb4e3602a286dc1deaee85da13eed55ff06f1bc34b94f1981a02c877e2",
+          "size": 3430802
         }
       }
     }
