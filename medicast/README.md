@@ -1,11 +1,15 @@
-# MediCast 演职员中文化引擎 (v1.0.6)
+# MediCast 演职员中文化引擎 (v1.1.0)
 
-面向 Mediary（`v3.5.5+` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方授权 HTTP API 对媒体库中的电影与剧集演职员表进行安全、可预览、可回滚的渐进中文化。
+面向 Mediary（`v3.5.7+` 全量原生闭环，向下兼容 `v3.5.5` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
 
-> **v1.0.6 亮点（L3 角色精译剧情简介上下文注入）**：
-> - **按需拉取 TMDB 中文剧情简介（`overview`）**：仅在启用 L3 且存在待译角色名时调用 `GET /api/search/tmdb/details?id=<tmdb_id>&media_type=<movie|tv>`（安全逐层解包 `data -> details -> root`、合并空白并按 Unicode 字符安全截断至 360 字；未开 L3 或无待译角色零额外请求，任意失败静默降级不阻断翻译）。
-> - **根治国产新剧拼音角色名与海外新片盲猜幻觉**：自动将中文 `overview` 与补全后的 `original_title` 注入 L3 请求上下文，并在 System Prompt 明确约束优先严格采用剧情简介中的准确中文角色名（如 `Tang Jinze → 唐晋责`、`Yang Jingya → 杨静雅`），严禁生造同音字或附带双语括号。
-> - **延续 v1.0.5 全部止损与配置统一能力**：`PUT` `saved: false / builtin: true` 严格校验与批处理自动熔断止损、`dry_run` 归宿插件卡片 `settings_schema` 单一真相源、`pending` `(after_at, after_id)` 游标翻页、回滚跨片共享警示。
+> **v1.1.0 里程碑亮点（全面接入 Mediary v3.5.7 官方 `/api/plugin/*` 全量原生闭环）**：
+> - **彻底告别 `/api/media-service/*` 401，零新增权限（6 项 `requested_scopes` 不变）**：
+>   - 媒体库枚举主路径切换为 `GET /api/plugin/library/libraries`，真实展示全部媒体库名称、条目数与 `metadata_source`，`local_only` 库硬性禁用跳过；
+>   - 现网演职员读取主路径切换为 `GET /api/plugin/media-cast/:id`（`cast_source = "host_cast"`），完整保留库内已有中文演员名、本地 NFO 导演/制片人成员、头像与简介，实现真正无损增量写入（`can_apply == has_changes`）与原样回滚；
+>   - 全量存量电影与剧集统一走 `GET /api/plugin/library/items?provider=internal&item_type=movie|series`（严格不传冲突的 `media_type=tv`），原生解锁全库 2 万+ 存量剧集根条目搜索与双游标渐进调度；
+>   - 配合 `v3.5.7` 的 `PUT /api/plugin/media-cast/:id?force=true` 真正支持非 `local_only` 存量条目覆盖写，同时保留 `saved: false / builtin: true` 严格校验、批处理自动熔断止损与旧版 `v3.5.5/v3.5.6` 404 优雅降级兼容模式。
+> - **升级即生效**：`KV_LIB_PROBE_CACHE` 纳入插件版本号与 Schema 校验，升级至 `v1.1.0` 后立即重探 `/api/plugin/library/libraries` 自动切换至全量原生模式。
+> - **L3 角色精译剧情语境注入**：按需拉取 `GET /api/search/tmdb/details` 中文 `overview`（360 字截断），精准译出国产新剧拼音角色名（如 `Tang Jinze → 唐晋责`、`Yang Jingya → 杨静雅`）。
 
 ## 核心特性
 
