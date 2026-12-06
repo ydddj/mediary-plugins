@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medicast",
   "name": "MediCast 演职员中文化引擎",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "min_mediary_version": "3.5.5",
   "description": "三层渐进式演职员中文化引擎：融合 TMDB 中文别名与纯 Rust 繁转简（L1）、Wikidata P4985 精准反查（L2）、OpenAI 兼容整片批量角色/长尾演员精译（L3）与全局人物词典永久复用，支持单片试译预览、快照一键回滚与安全边界保护。",
   "action_runtime": {
@@ -52,7 +52,7 @@
             "key": "dry_run",
             "type": "switch",
             "label": "仅预览模式（干跑）",
-            "help": "开启时定时任务仅演练翻译并记录日志，不向宿主写入演职员数据",
+            "help": "开启时定时任务自动跳过（不空烧 AI 配额、不写入宿主），工作台仍支持手动试跑与单片预览",
             "default": true
           },
           {
