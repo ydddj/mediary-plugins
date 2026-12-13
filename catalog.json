@@ -170,6 +170,30 @@
           "size": 3551290
         }
       }
+    },
+    {
+      "id": "medibell",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medibell",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "name": "MediBell 事件门铃与告警中枢",
+      "version": "1.0.0",
+      "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly 与 subscriptions.total_unverified 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
+      "api_version": 1,
+      "min_mediary_version": "3.5.0",
+      "permissions": [
+        "logs:read",
+        "settings:read",
+        "notifications:send"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.13/medibell-1.0.0-linux-amd64.tar.gz",
+          "sha256": "13ad92eb45487f3564ea8731f867fa2121770954dec7b9f55fbcc6016057e5e0",
+          "size": 3537987
+        }
+      }
     }
   ]
 }
