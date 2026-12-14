@@ -1,0 +1,43 @@
+services:
+  medirecv:
+    image: ghcr.io/ydddj/medirecv:latest
+    # 如需本地源码构建，请注释上面 image 行并取消下一行注释：
+    # build: .
+    container_name: medirecv
+    restart: unless-stopped
+    ports:
+      - "${MEDIRECV_BIND_HOST:-127.0.0.1}:${MEDIRECV_PORT:-18118}:18118"
+    volumes:
+      - ./data:/data
+      # === 凭据配置方式二（生产推荐，支持热轮换，无需重启容器）===
+      # 请先创建 ./secrets/webhook_secret 与 ./secrets/admin_token 文件后再取消注释，
+      # 避免 Docker 自动将不存在的路径建为空目录：
+      # - ./secrets/webhook_secret:/run/secrets/webhook_secret:ro
+      # - ./secrets/admin_token:/run/secrets/admin_token:ro
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # 固定容器内部监听端口为 18118，避免 .env 修改 MEDIRECV_PORT（宿主机映射端口）时与 ports 错位
+      MEDIRECV_PORT: "18118"
+      # === 凭据配置方式一（最简，推荐快速上手）===
+      # 可直接在 .env 中填写以下两项（若同时挂载了方式二的非空密钥文件，文件优先）：
+      MEDIRECV_WEBHOOK_SECRET: "${MEDIRECV_WEBHOOK_SECRET:-}"
+      MEDIRECV_ADMIN_TOKEN: "${MEDIRECV_ADMIN_TOKEN:-}"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import os, urllib.request; p = os.environ.get('MEDIRECV_PORT', '18118'); urllib.request.urlopen(f'http://127.0.0.1:{p}/health', timeout=4).read()",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
