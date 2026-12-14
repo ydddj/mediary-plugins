@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medibell",
   "name": "MediBell 事件门铃与告警中枢",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_mediary_version": "3.5.0",
   "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly 与 subscriptions.total_unverified 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
   "events": [
@@ -58,8 +58,8 @@
   "settings_schema": {
     "sections": [
       {
-        "title": "门铃接收与转发配置",
-        "alert": "本插件内置本地回环事件接收器（自动监听 127.0.0.1:18120），无需硬编码地址。填写下游 Webhook 接收地址与签名密钥即可开箱转发；多目标路由、事件/级别/关键词过滤、去重冷却与失败重放请在插件卡片点击「工作台」管理。",
+        "title": "门铃接收器与通知联动",
+        "alert": "本插件内置本地回环事件接收器（自动监听 127.0.0.1:18120）。此处仅需配置插件开关、宿主入站验签密钥与主程序通知联动；所有下游 Webhook 转发目标、独立密钥、事件与级别过滤请在插件卡片点击「工作台」一站式管理。",
         "fields": [
           {
             "key": "$enabled",
@@ -68,38 +68,16 @@
             "default": false
           },
           {
-            "key": "target_webhook_url",
-            "type": "text",
-            "label": "下游 Webhook 接收地址",
-            "placeholder": "http://10.0.0.210:18118/webhook 或 https://example.com/webhook",
-            "help": "支持任意 http(s):// 外部 Webhook 接收端；留空时仅保留本地事件记录或走下方主程序通知，工作台可追加更多转发目标",
-            "default": ""
-          },
-          {
             "key": "webhook_secret",
             "type": "password",
-            "label": "Webhook 签名密钥",
-            "help": "建议配置强随机密钥（与接收端保持一致），用于宿主入站签名校验及默认下游 Webhook 的 HMAC-SHA256 签名，全程脱敏不外泄"
-          },
-          {
-            "key": "events_logs_anomaly",
-            "type": "switch",
-            "label": "转发日志异常事件（logs.anomaly）",
-            "help": "开启后转发宿主日志异常告警，可在工作台按级别（全部/WARN+/ERROR）与关键词进一步精细过滤",
-            "default": true
-          },
-          {
-            "key": "events_total_unverified",
-            "type": "switch",
-            "label": "转发追满未核验事件（subscriptions.total_unverified）",
-            "help": "开启后转发宿主追更集数已满但尚未核验冻结的订阅异常事件",
-            "default": true
+            "label": "宿主入站签名密钥",
+            "help": "专门用于 Mediary 宿主向 MediBell 本地回环接口推送事件时的入站 HMAC-SHA256 验签，与工作台下游 Webhook 密钥完全隔离，全程脱敏不外泄"
           },
           {
             "key": "notify",
             "type": "switch",
             "label": "同步推送至 Mediary 主程序通知渠道",
-            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通知渠道与模板（默认关闭，仅走 Webhook 转发）",
+            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通知渠道与模板（默认关闭，仅走工作台 Webhook 转发）",
             "default": false
           }
         ]
