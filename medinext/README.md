@@ -1,6 +1,6 @@
-# MediNext 302 播放负载与风控引擎 (v2.4.0)
+# MediNext 302 播放负载与风控引擎 (v2.4.1)
 
-面向 **Mediary 3.5.0+** 的纯原生 Rust 302 播放调度与观影风控插件（基于宿主 `playback_hook` 常驻 Unix Socket + `rusqlite` WAL 高并发存储，**零额外反代端口**）。
+面向 **Mediary 3.5.0+** 的纯原生 Rust 302 播放调度与观影风控插件（基于宿主 `playback_hook` 常驻 Unix Socket + 官方播放生命周期事件回环 Webhook + `rusqlite` WAL 高并发存储，**零额外反代端口**）。
 
 在 `medifind`（找片转存进货） → `mediwash`（监控目录归档入库 + 权重洗版） → **`medinext`（302 播放负载与观影风控）** 三段式全栈媒体流水线中，承担下游核心播放调度职责，原生平替 NextEmby：
 
@@ -17,6 +17,11 @@
 - **播放调度诊断、7 类通知预览与持久化续发队列**：
   - 记录单次 `/resolve` 分阶段耗时、缓存策略复核与候选号尝试轨迹（支持工作台展开、失败分类统计与白名单结构化脱敏 JSON 导出）；
   - 全量兼容宿主 `notification_templates.plugin`、100% HTTPS `image_url` 与企微 `<= 512B` 分页，提供 7 类场景只读预览、按 `(账号, 失败原因分类)` 短时聚合，以及持久化 `notify_outbox`（脱敏落库 + 指数退避续发 + 死信管理）。
+- **官方播放生命周期事件联动（v2.4.1）**：
+  - 声明订阅 `playback.started`、`playback.progress`、`playback.stopped`，在 `daemon` 内与 Unix Socket `playback_hook` 并行运行本地回环 HTTP Webhook 接收器（默认 `127.0.0.1:18121/webhook`，支持 `MEDINEXT_WEBHOOK_ADDR` 覆盖与 `GET /health` 只读探活）；
+  - 严格回环 Host 校验、防 HTTP 走私（拒绝重复关键头与 `TE+CL` 混合，支持 `chunked`）、RFC 2104 `HMAC-SHA256(timestamp + "." + raw_body)` 常量时间验签与 300s 防重放窗口（未配置 `signing_secret` 时默认 Fail-Closed 拒绝外部伪造事件）；
+  - SQLite 持久化 `event_id` 有界幂等去重 + `occurred_at` 乱序状态机（已 `stopped` 会话不被迟到 `progress`/`started` 复活，同 `session_key` 新 `session_id` 正常激活）；
+  - `playback.stopped` 秒级释放本地并发槽位 Overlay、`playback.started` 对齐补全活跃会话（不重复发开播通知）、`playback.progress` 达配置阈值（默认 `70%`）且未暂停/未失败时异步单次触发精准下集预热；事件通道活跃时后台 `/media-service/active-playbacks` 自动降频为 `60s` 低频对账兜底，未就绪或旧宿主平滑回退 `6s` 轮询兜底。
 - **播放与预热前后台资源隔离与热路径加速（v2.4.0）**：
   - 常驻 `daemon` 后台周期刷新 `active-playbacks`（6s）与 `users`（180s）进程内热快照，`/resolve` 热路径零网络等待读取快照并同步本地活动会话视图，大幅压低 `risk_ms` 与 `total_ms` P99；缺失或弱 `device_id` 自动降级为 `client + device_name + ua` 组合指纹参与设备锁与限流；
   - 进程内按 `(UID, SHA1)` 合并并发秒传（Singleflight，零重复写入），实时播放独占高优通道，后台预热按场景（下集/详情/临期续签）可独立启停并受并发与队列上限约束；

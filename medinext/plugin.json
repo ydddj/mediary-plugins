@@ -2,9 +2,19 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "min_mediary_version": "3.5.0",
-  "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、智能预热、配额清理与防爬。",
+  "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、播放事件联动、智能预热与防爬。",
+  "events": [
+    "playback.started",
+    "playback.progress",
+    "playback.stopped"
+  ],
+  "webhook_url": "http://127.0.0.1:18121/webhook",
+  "signing_secret_field": "signing_secret",
+  "secret_fields": [
+    "signing_secret"
+  ],
   "runtime": {
     "entrypoint": "./plugin",
     "args": ["daemon"]
@@ -64,6 +74,12 @@
             "type": "switch",
             "label": "启用插件",
             "default": false
+          },
+          {
+            "key": "signing_secret",
+            "type": "password",
+            "label": "播放事件入站验签密钥",
+            "help": "用于 Mediary 宿主向 MediNext 本地回环接口（127.0.0.1:18121/webhook）推送 playback.started / playback.progress / playback.stopped 事件时的 HMAC-SHA256 验签。配置后启用事件驱动秒级释放并发槽位、精准下集预热与低频对账；未配置时自动拒绝未认证事件并维持常规轮询兜底，全程脱敏不外泄"
           },
           {
             "key": "auto_clean_quota",
