@@ -1,11 +1,11 @@
-# MediRecv（v1.2.0）
+# MediRecv（v1.3.0）
 
-**MediRecv** 是与 Mediary **MediBell** 插件配对使用的通用轻量级 Docker Webhook 事件接收端（Python 3.12 标准库，零外部第三方依赖），内置与 Medi 家族视觉统一的零 CDN Web 管理后台（`/admin`）。
+**MediRecv** 是与 Mediary **MediBell** 插件配对使用的通用轻量级 Docker Webhook 事件接收端（Python 3.12 标准库，零外部第三方依赖），内置与 Medi 家族视觉统一的零 CDN 侧栏工作台 Web 管理后台（`/admin`）。
 
 核心能力：
 - **标准 HMAC-SHA256 验签与时间戳防重放**：默认仅接受 UTF-8 密钥的 `ts.body`（Mediary 宿主标准）与 `raw_body`（MediBell 出站标准），可选开启 `MEDIRECV_LEGACY_HMAC_COMPAT=true` 兼容旧版格式；支持密钥文件热轮换。
-- **内置 Medi 家族统一视觉 Web 管理后台（`/admin`）**：深/浅双主题（默认暗色）、零 CDN、零 `innerHTML`、自定义 Portal 下拉与 SVG 数字微调器；未登录壳页零数据泄露；支持概览统计、队列筛选、脱敏详情展开、单条/批量/全部 Ack。
-- **管理后台可编辑运行参数（热生效 + 持久化）**：支持在后台实时编辑 9 项运行参数（节流窗口、升级阈值/地址/方法/格式/附加参数、保留天数、来源白名单、接收级别），严格遵循 **`UI 配置 > 环境变量 > 默认值`** 三级优先级，原子持久化至 `/data/runtime_config.json`（权限 `0600`），支持单项/全量恢复上级与来源徽章展示。
+- **内置 Medi 家族 4 菜单侧栏工作台（`/admin`）**：独立居中毛玻璃登录页 + 登录后固定侧栏导航（`#overview` 概览仪表盘 / `#queue` 事件队列 / `#settings` 运行参数 / `#system` 系统与安全），支持深/浅双主题（默认暗色）、零 CDN、零 `innerHTML`、Portal 自定义下拉与 SVG 数字微调器、弹窗查看脱敏详情与移动端自适应。
+- **3 分组可编辑运行参数（热生效 + 持久化 + 切页草稿保护）**：按业务职责拆分为「去重与留存策略」「升级通知与回调」「准入与过滤策略」3 张分组卡片，实时编辑 9 项运行参数，严格遵循 **`UI 配置 > 环境变量 > 默认值`** 三级优先级，原子持久化至 `/data/runtime_config.json`（权限 `0600`），支持单项/全量恢复上级、来源徽章展示与跨菜单切换草稿保护。
 - **持久化待处理队列（SQLite WAL）**：自动归一化签名去重合并、ACK 后冷却节流、过期已确认记录定期清理。
 - **未确认超时升级回调**：可选在事件超时未确认时，以通用 JSON `POST` 或 URL Query `GET/POST` 自动推送到外部通知网关。
 - **默认安全与凭据脱敏**：非 root 容器（UID 10001）、默认强制验签、支持 IP/CIDR 来源白名单，入库前自动脱敏 Cookie/Token/Password/Secret/认证 URL；`/config` 对升级 URL 仅回显 `scheme://host[:port]`，对附加参数敏感键自动脱敏。
@@ -55,7 +55,7 @@ cp .env.example .env
 ```bash
 docker compose up -d
 curl -s http://127.0.0.1:18118/health
-# {"ok": true, "service": "medirecv", "version": "1.2.0", "pending": 0, "time": 1734160000}
+# {"ok": true, "service": "medirecv", "version": "1.3.0", "pending": 0, "time": 1734160000}
 ```
 
 > 容器内固定监听 `18118` 端口；如需修改宿主机访问端口，直接在 `.env` 中调整 `MEDIRECV_PORT` 即可（`docker-compose.yml` 会自动将宿主机 `${MEDIRECV_PORT}` 映射到容器 `18118`）。
@@ -69,11 +69,11 @@ curl -s http://127.0.0.1:18118/health
 
 - **鉴权机制**：未登录时 HTML 壳页不含任何队列数据或配置信息；输入 `MEDIRECV_ADMIN_TOKEN`（或 `/run/secrets/admin_token` 内容）后仅缓存在当前浏览器标签页的 `sessionStorage` 中，通过 `Authorization: Bearer <token>` 请求后端接口，支持一键退出清除。
 - **Fail-Closed 提示**：若后端未配置任何 `admin_token`，接口将严格返回 `503`，页面会直接给出环境变量或只读密钥文件的配置指引。
-- **核心功能**：
-  - 概览卡片：服务在线状态、版本号、待处理 / 已确认 / 已升级计数，支持手动刷新与 15 秒自动刷新开关；
-  - 事件队列：按 `pending` / `acked` / `all` 切换，支持按事件类型与关键字实时过滤、展开脱敏 JSON 详情、单条 Ack、勾选批量 Ack 及一键 Ack 全部待处理；
-  - 运行参数配置（热生效 + 持久化）：支持编辑 9 项运行参数（`throttle_secs`、`escalate_secs`、`escalate_webhook_url`、`escalate_method`、`escalate_format`、`escalate_extra_params`、`retention_days`、`allowed_sources`、`accept_levels`），每项显示来源徽章（`UI 配置` / `环境变量` / `默认值`）与单项/全量「恢复上级」按钮；修改实时热生效并原子写入 `/data/runtime_config.json`（权限 `0600`）；
-  - 系统与凭据只读区：展示端口、绑定地址、数据目录及 `WEBHOOK_SECRET` / `ADMIN_TOKEN` 装载来源（`file` / `env` / `none`，**绝不返回明文**），且 API 严格拒绝通过 `/config` 修改任何只读系统或凭据字段。
+- **4 菜单侧栏工作台（支持 URL Hash 路由 `#overview` / `#queue` / `#settings` / `#system`）**：
+  - **概览仪表盘（`#overview` · 登录后默认页）**：4 列等宽数字 KPI 状态卡（服务状态 / 待处理 / 已确认 / 已触发升级，支持点击直达对应视图）+ 双栏摘要区（左卡展示最近 5 条待处理告警速览与快捷详情/Ack，右卡展示当前生效运行策略摘要与来源徽标）；
+  - **事件队列（`#queue` · 左侧菜单实时展示 Pending 数量角标）**：状态分段托盘（`待处理` / `已确认` / `全部`）、事件类型与关键字实时过滤、居中/移动端底部抽屉详情弹窗（支持 `Escape` 关闭与一键复制脱敏 JSON）、单条/批量/全部 Ack；
+  - **运行参数（`#settings` · 存在未保存修改时菜单显示未保存角标）**：按「去重与留存策略」「升级通知与回调」「准入与过滤策略」3 张分组卡片组织 9 项运行参数，完整支持来源徽章（`UI 配置` / `环境变量` / `默认值`）、单项/全量恢复上级、跨菜单切换未保存草稿保护，修改实时热生效并原子写入 `/data/runtime_config.json`（权限 `0600`）；
+  - **系统与安全（`#system`）**：拆为「服务运行时信息（只读）」与「安全边界与凭据状态（只读）」双卡，直观语义徽标展示端口、绑定地址、数据目录、`WEBHOOK_SECRET` / `ADMIN_TOKEN` 来源与 HMAC/XFF 安全态（**绝不返回明文**），API 严格拒绝通过 `/config` 修改任何只读字段。
 
 ---
 
