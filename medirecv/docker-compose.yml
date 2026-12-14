@@ -8,6 +8,7 @@ services:
     ports:
       - "${MEDIRECV_BIND_HOST:-127.0.0.1}:${MEDIRECV_PORT:-18118}:18118"
     volumes:
+      # 持久化 SQLite 队列 (queue.db) 与管理后台运行参数覆写 (runtime_config.json)
       - ./data:/data
       # === 凭据配置方式二（生产推荐，支持热轮换，无需重启容器）===
       # 请先创建 ./secrets/webhook_secret 与 ./secrets/admin_token 文件后再取消注释，

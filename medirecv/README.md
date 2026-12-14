@@ -1,13 +1,14 @@
-# MediRecv（v1.1.0）
+# MediRecv（v1.2.0）
 
-**MediRecv** 是与 Mediary **MediBell** 插件配对使用的通用轻量级 Docker Webhook 事件接收端（Python 3.12 标准库，零外部第三方依赖），内置暗色 Web 管理后台（`/admin`）。
+**MediRecv** 是与 Mediary **MediBell** 插件配对使用的通用轻量级 Docker Webhook 事件接收端（Python 3.12 标准库，零外部第三方依赖），内置与 Medi 家族视觉统一的零 CDN Web 管理后台（`/admin`）。
 
 核心能力：
 - **标准 HMAC-SHA256 验签与时间戳防重放**：默认仅接受 UTF-8 密钥的 `ts.body`（Mediary 宿主标准）与 `raw_body`（MediBell 出站标准），可选开启 `MEDIRECV_LEGACY_HMAC_COMPAT=true` 兼容旧版格式；支持密钥文件热轮换。
-- **内置零 CDN 暗色 Web 管理后台（`/admin`）**：纯原生 HTML/CSS/JS，未登录壳页零数据泄露；支持概览统计、队列筛选、脱敏详情展开、单条/批量/全部 Ack 以及只读脱敏配置面板（`GET /config`）。
+- **内置 Medi 家族统一视觉 Web 管理后台（`/admin`）**：深/浅双主题（默认暗色）、零 CDN、零 `innerHTML`、自定义 Portal 下拉与 SVG 数字微调器；未登录壳页零数据泄露；支持概览统计、队列筛选、脱敏详情展开、单条/批量/全部 Ack。
+- **管理后台可编辑运行参数（热生效 + 持久化）**：支持在后台实时编辑 9 项运行参数（节流窗口、升级阈值/地址/方法/格式/附加参数、保留天数、来源白名单、接收级别），严格遵循 **`UI 配置 > 环境变量 > 默认值`** 三级优先级，原子持久化至 `/data/runtime_config.json`（权限 `0600`），支持单项/全量恢复上级与来源徽章展示。
 - **持久化待处理队列（SQLite WAL）**：自动归一化签名去重合并、ACK 后冷却节流、过期已确认记录定期清理。
 - **未确认超时升级回调**：可选在事件超时未确认时，以通用 JSON `POST` 或 URL Query `GET/POST` 自动推送到外部通知网关。
-- **默认安全与凭据脱敏**：非 root 容器（UID 10001）、默认强制验签、支持 IP/CIDR 来源白名单，入库前自动脱敏 Cookie/Token/Password/Secret/认证 URL。
+- **默认安全与凭据脱敏**：非 root 容器（UID 10001）、默认强制验签、支持 IP/CIDR 来源白名单，入库前自动脱敏 Cookie/Token/Password/Secret/认证 URL；`/config` 对升级 URL 仅回显 `scheme://host[:port]`，对附加参数敏感键自动脱敏。
 
 ---
 
@@ -54,7 +55,7 @@ cp .env.example .env
 ```bash
 docker compose up -d
 curl -s http://127.0.0.1:18118/health
-# {"ok": true, "service": "medirecv", "version": "1.1.0", "pending": 0, "time": 1734160000}
+# {"ok": true, "service": "medirecv", "version": "1.2.0", "pending": 0, "time": 1734160000}
 ```
 
 > 容器内固定监听 `18118` 端口；如需修改宿主机访问端口，直接在 `.env` 中调整 `MEDIRECV_PORT` 即可（`docker-compose.yml` 会自动将宿主机 `${MEDIRECV_PORT}` 映射到容器 `18118`）。
@@ -71,7 +72,8 @@ curl -s http://127.0.0.1:18118/health
 - **核心功能**：
   - 概览卡片：服务在线状态、版本号、待处理 / 已确认 / 已升级计数，支持手动刷新与 15 秒自动刷新开关；
   - 事件队列：按 `pending` / `acked` / `all` 切换，支持按事件类型与关键字实时过滤、展开脱敏 JSON 详情、单条 Ack、勾选批量 Ack 及一键 Ack 全部待处理；
-  - 生效配置（只读脱敏）：通过 `GET /config` 展示凭据装载来源（`file` / `env` / `none`，**绝不返回明文或长度**）、验签策略、白名单、节流与升级配置（升级目标 URL 仅保留 `scheme://host[:port]`，自动剥离 userinfo、path、query 与 fragment）。
+  - 运行参数配置（热生效 + 持久化）：支持编辑 9 项运行参数（`throttle_secs`、`escalate_secs`、`escalate_webhook_url`、`escalate_method`、`escalate_format`、`escalate_extra_params`、`retention_days`、`allowed_sources`、`accept_levels`），每项显示来源徽章（`UI 配置` / `环境变量` / `默认值`）与单项/全量「恢复上级」按钮；修改实时热生效并原子写入 `/data/runtime_config.json`（权限 `0600`）；
+  - 系统与凭据只读区：展示端口、绑定地址、数据目录及 `WEBHOOK_SECRET` / `ADMIN_TOKEN` 装载来源（`file` / `env` / `none`，**绝不返回明文**），且 API 严格拒绝通过 `/config` 修改任何只读系统或凭据字段。
 
 ---
 
@@ -138,7 +140,8 @@ curl -s http://127.0.0.1:18118/health
 | `GET /` | 无 | `302` 重定向至 `/admin` |
 | `GET /admin` | 壳页无 / 数据需 Admin Token | 内置暗色 Web 管理后台（零外链 CDN、零内嵌数据） |
 | `GET /health` | 无 | 健康检查与待处理计数 |
-| `GET /config` | Admin Token | 返回当前生效的只读脱敏配置、凭据装载来源与队列统计 |
+| `GET /config` | Admin Token | 返回当前生效的脱敏配置、各参数来源（`ui`/`env`/`default`）、凭据装载来源与队列统计 |
+| `PUT /config`（兼容 `POST /config`） | Admin Token | 修改或重置 9 项可编辑运行参数（原子写入 `/data/runtime_config.json` 并热生效；拒绝修改受保护字段） |
 | `GET /queue` | Admin Token | 查询队列（支持 `status=pending\|acked\|all`、`limit=1..5000`） |
 | `POST /ack` | Admin Token | 确认事件（支持 `{"id":1}`、`{"ids":[1,2]}`、`{"signature":"..."}`、`{"all":true}`） |
 | `POST /webhook` / `POST /` | Webhook HMAC | 接收 MediBell / Mediary Webhook 事件 |
