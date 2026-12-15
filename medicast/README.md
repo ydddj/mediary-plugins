@@ -1,7 +1,11 @@
-# MediCast 演职员中文化引擎 (v1.3.0)
+# MediCast 演职员中文化引擎 (v1.3.1)
 
 面向 Mediary `v3.5.7+` 原生闭环的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
 
+> **v1.3.1 亮点（移动端全页面深度适配 + 端点一键「读取模型」）**：
+> - **移动端全页面深度适配**：全面修复 360px~430px 手机视口下端点操作栏溢出、顶栏导航裁切、超长模型名/URL 折行、5 卡 KPI 孤立残行与全部 4 张业务表格卡片化展示（`.mc-card-table` + `data-label`），全页零横向溢出。
+> - **端点编辑新增「读取模型」按钮**：新增 `ui_fetch_ai_models` 接口与模型快速选择器（Liquid Glass Portal 自定义下拉，≥10 项自动模糊搜索），支持 OpenAI `/v1/models`、自建 Ollama 免鉴权 `/v1/models` 与 `/api/tags` 自动回退、私网直连豁免代理、SSRF 防护与严格按端点 ID 隔离的密钥回退。
+>
 > **v1.3.0 亮点（Ollama 全链路 + 多端点负载均衡与熔断 + 功能与性能全面升级）**：
 > - **自建 Ollama 全链路兼容**：支持空 API Key（不发空 `Authorization` 头）、Base URL 智能补全 `/v1/chat/completions`、放行回环与 RFC1918 私网且自动跳过宿主代理直连（严拦截云元数据地址）、端点级思考强度控制（`reasoning_effort`: `inherit`/`none`/`low`/`medium`/`high`，Ollama 预设默认 `none` 禁用思考，遇 400/422 自动剥离降级）、思考模型 `<think>` / `reasoning_content` 兼容、HTTP 200 空串/非 JSON 自动剥离 `response_format` 重试、`max_tokens = 1024` 与端点级超时（Ollama 默认 120s）。
 > - **多翻译接口 + 负载均衡 + 故障托底**：支持同时配置多个 OpenAI / Ollama / 自定义端点，提供 `failover` / `round_robin` / `weighted` / `health_first` 四种调度策略、跨进程 SQLite 熔断器（`healthy`/`open`/`half_open`）与按端点 `max_batch_size` 自动切片，旧版 v1.2.4 单端点配置自动零破坏迁移。

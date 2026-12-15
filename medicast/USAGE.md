@@ -1,4 +1,4 @@
-# MediCast 使用指南 (v1.3.0)
+# MediCast 使用指南 (v1.3.1)
 
 ## 1. 首次启用建议流程
 
@@ -12,7 +12,7 @@
    - 点击「试译演练」查看每位演员与角色的对比结果及命中层级；通用非角色占位词（`Self`/`Himself`/`Uncredited`/`Archive Footage`/`Voice` 等）自动标为 `非角色跳过` 不耗 L3 配额；
    - 预览结果缓存 15 分钟，点击「一键应用写入」复用预览结果零重复扣费（固定走 `PUT /api/plugin/media-cast/:id?force=true`，空头像传 `null` 保留宿主原头像），自动落快照支持随时预览对比并一键回滚。
 5. 前往 **引擎与策略** 配置多端点 L3 翻译接口：
-   - 支持点击 **「+ 一键添加 Ollama 预设」**（自动预填 `http://192.168.1.100:11434/v1`、空 Key、`timeout_secs=120`、`max_batch_size=15`、`use_json_mode=false`、`bypass_proxy=true`、`reasoning_effort=none` 禁用思考）或 **「+ 新增端点」** 接入任意数量 OpenAI / Ollama / 自定义端点，并可按端点灵活配置思考强度（`继承上游` / `禁用思考 none` / `低` / `中` / `高`，上游返回 400/422 时自动剥离降级）；
+   - 支持点击 **「+ 一键添加 Ollama 预设」**（自动预填 `http://192.168.1.100:11434/v1`、空 Key、`timeout_secs=120`、`max_batch_size=15`、`use_json_mode=false`、`bypass_proxy=true`、`reasoning_effort=none` 禁用思考）或 **「+ 新增端点」** 接入任意数量 OpenAI / Ollama / 自定义端点；填写 Base URL 后可点击模型输入框旁的 **「读取模型」** 一键拉取可用模型列表（自动兼容 OpenAI `/v1/models` 与 Ollama `/api/tags`，模型数 ≥10 时下拉内置模糊搜索）；并可按端点灵活配置思考强度（`继承上游` / `禁用思考 none` / `低` / `中` / `高`，上游返回 400/422 时自动剥离降级）；
    - 选择调度策略（`failover` / `round_robin` / `weighted` / `health_first`），任一端点失败均自动托底切换至其余健康端点，支持单端点一键测速与一键重置熔断状态。
 
 ## 2. 人物中文词典与回滚管理
