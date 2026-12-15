@@ -1,11 +1,11 @@
-# MediCast 演职员中文化引擎 (v1.2.4)
+# MediCast 演职员中文化引擎 (v1.3.0)
 
-面向 Mediary（`v3.5.7+` 全量原生闭环，向下兼容 `v3.5.5` / `v3.5.6`）的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
+面向 Mediary `v3.5.7+` 原生闭环的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
 
-> **v1.2.4 亮点（豆瓣 L2.5 大库防风控三层策略）**：
-> - **豆瓣触发策略 `douban_mode`（默认 `chinese_priority` 华语/拼音优先）**：后台批处理仅对华语/拼音角色影片（或未启用 L3 AI 时）发起豆瓣网络查询，纯欧美/日韩外语片直奔 `L1/L2 → L3 AI`，直接砍掉 70%~80% 豆瓣请求量；手动单片预览不受限，已命中 24h 本地缓存的零网络直接复用。
-> - **跨进程持久化风控冷却（默认 60 分钟）**：遇 HTTP `403/429` 立即写入 SQLite `kv_store`（`douban_cooldown_until`），不写负缓存、停止跨轮试探请求，无感降级 `zhwiki + L3 AI`，冷却到期自动恢复并在总览页给出状态横幅提示。
-> - **每日网络查询软上限 `douban_daily_limit`（默认 `300`，`0` = 不限制）**：新增 `douban_usage_daily` 东八区日计表（按部计数，命中 24h 缓存不扣次），后台批处理达上限后静默降级，手动单片预览不受每日软上限拦截，总览页实时展示今日豆瓣用量。
+> **v1.3.0 亮点（Ollama 全链路 + 多端点负载均衡与熔断 + 功能与性能全面升级）**：
+> - **自建 Ollama 全链路兼容**：支持空 API Key（不发空 `Authorization` 头）、Base URL 智能补全 `/v1/chat/completions`、放行回环与 RFC1918 私网且自动跳过宿主代理直连（严拦截云元数据地址）、端点级思考强度控制（`reasoning_effort`: `inherit`/`none`/`low`/`medium`/`high`，Ollama 预设默认 `none` 禁用思考，遇 400/422 自动剥离降级）、思考模型 `<think>` / `reasoning_content` 兼容、HTTP 200 空串/非 JSON 自动剥离 `response_format` 重试、`max_tokens = 1024` 与端点级超时（Ollama 默认 120s）。
+> - **多翻译接口 + 负载均衡 + 故障托底**：支持同时配置多个 OpenAI / Ollama / 自定义端点，提供 `failover` / `round_robin` / `weighted` / `health_first` 四种调度策略、跨进程 SQLite 熔断器（`healthy`/`open`/`half_open`）与按端点 `max_batch_size` 自动切片，旧版 v1.2.4 单端点配置自动零破坏迁移。
+> - **高优功能与性能补齐**：通用非角色词跳过名单（`Self`/`Himself`/`Uncredited`/`Archive Footage`/`Voice`）、人物词典 JSON/CSV 导出、回滚快照搜索/库筛选与变更对比预览、日志后端筛选分页、全量进度重置入口、预览搜索进度状态徽标、宿主写入熔断与 AI 全端点熔断 6 小时防刷屏告警通知。
 
 ## 核心特性
 
