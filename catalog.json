@@ -194,6 +194,28 @@
           "size": 3533244
         }
       }
+    },
+    {
+      "id": "medifolder",
+      "author": "ydddj",
+      "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifolder",
+      "source": "https://github.com/ydddj/mediary-plugins",
+      "license": "MIT",
+      "name": "MediFolder 文件夹浏览",
+      "version": "1.0.0",
+      "description": "纯只读文件夹视图浏览插件：通过两阶段增量同步（列表 ID 全量比对 + 分批详情路径落库）在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面聚合、目录内搜索排序与一键复制详情链接/文件路径。",
+      "api_version": 1,
+      "min_mediary_version": "3.5.7",
+      "permissions": [
+        "media-library:read"
+      ],
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medifolder-1.0.0-linux-amd64.tar.gz",
+          "sha256": "5950992067fb2ea351266e55a4d29d19e08da5a7e4079dd2b7634970f184f116",
+          "size": 2567401
+        }
+      }
     }
   ]
 }

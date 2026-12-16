@@ -1,0 +1,83 @@
+{
+  "api_version": 1,
+  "id": "medifolder",
+  "name": "MediFolder 文件夹浏览",
+  "version": "1.0.0",
+  "min_mediary_version": "3.5.7",
+  "description": "纯只读文件夹视图浏览插件：通过两阶段增量同步（列表 ID 全量比对 + 分批详情路径落库）在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面聚合、目录内搜索排序与一键复制详情链接/文件路径。",
+  "action_runtime": {
+    "entrypoint": "./plugin"
+  },
+  "ui": {
+    "dir": "./ui",
+    "entry": "index.html",
+    "title": "MediFolder 文件夹浏览",
+    "eyebrow": "纯只读 · 虚拟目录树 · 单条目自动折叠",
+    "trigger": {
+      "label": "文件夹浏览",
+      "icon": "folder"
+    }
+  },
+  "scheduled_actions": [
+    {
+      "action": "sync_folders",
+      "label": "同步文件夹",
+      "manual": true,
+      "cron": "*/20 * * * *",
+      "timeout_seconds": 300
+    }
+  ],
+  "requested_scopes": [
+    "media-library:read"
+  ],
+  "auto_grant_scopes": true,
+  "settings_schema": {
+    "sections": [
+      {
+        "title": "基础开关",
+        "alert": "MediFolder 为纯只读插件，仅请求 media-library:read 权限，绝不修改媒体库或磁盘文件。文件夹浏览、单条目折叠、自定义根前缀与详情链接模板请在插件卡片点击「文件夹浏览」进入工作台使用。",
+        "fields": [
+          {
+            "key": "$enabled",
+            "type": "switch",
+            "label": "启用插件",
+            "default": true
+          },
+          {
+            "key": "auto_sync",
+            "type": "switch",
+            "label": "定时增量同步目录索引",
+            "help": "每 20 分钟自动比对媒体库条目并分批补全文件路径与海报元数据",
+            "default": true
+          },
+          {
+            "key": "collapse_single_item",
+            "type": "switch",
+            "label": "默认折叠单条目文件夹",
+            "help": "当子目录无更深层子目录且仅含 1 个影片时直接渲染为条目卡片，避免套娃点击",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  "data_view": {
+    "title": "MediFolder 文件夹索引状态",
+    "file": "data/dashboard.json",
+    "item_label": "同步记录",
+    "summary": [
+      { "key": "library_count", "label": "媒体库" },
+      { "key": "total_items", "label": "根条目" },
+      { "key": "synced_details", "label": "已索引路径" },
+      { "key": "pending_details", "label": "待补全" },
+      { "key": "folder_count", "label": "目录数" }
+    ],
+    "fields": [
+      { "key": "title", "label": "媒体库", "primary": true },
+      { "key": "source", "label": "阶段" },
+      { "key": "status", "label": "状态" },
+      { "key": "detail", "label": "说明" },
+      { "key": "updated_at", "label": "时间" }
+    ]
+  }
+}
