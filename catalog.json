@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.29",
+      "version": "3.2.30",
       "description": "聚合 TG 频道、影巢与 AYClub 多源网盘搜片，支持订阅追更、115 选集转存、私有神盾索引与 FindBOT 联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -25,9 +25,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medifind-3.2.29-linux-amd64.tar.gz",
-          "sha256": "f6e22d563d519c3d3ac1af0d3e43b53e8561c927f250713cfdae8dc76c329788",
-          "size": 6177358
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medifind-3.2.30-linux-amd64.tar.gz",
+          "sha256": "714fc34e04d147376e10f995abec4335913e0250cff2389c774106205a5ba9ce",
+          "size": 6193233
         }
       }
     },
@@ -101,7 +101,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediLaox 115 老乡互传",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入、联系人与聊天记录检索、大目录快速索引拆批发送、标签分流与指定目录直存接收。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -111,9 +111,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.03/medilaox-1.0.13-linux-amd64.tar.gz",
-          "sha256": "cab94ff15c44063d5df6dd4274a5da6fea3f5db8dfed7cecf8909e5ffcd80030",
-          "size": 3533091
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medilaox-1.0.14-linux-amd64.tar.gz",
+          "sha256": "9e24bc0e352a9b65c260369de6eac93adaf6453402fee4c5a64dd8208f5ba8f7",
+          "size": 3548635
         }
       }
     },
