@@ -34,7 +34,7 @@
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.3.1",
+      "version": "3.3.2",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -61,16 +61,16 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/mediwash-3.3.1-linux-amd64.tar.gz",
-          "sha256": "bbfdc2b45c2315c092d93a92868224301d16ef4cfc78863deaf132f4518a9f16",
-          "size": 5429762
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/mediwash-3.3.2-linux-amd64.tar.gz",
+          "sha256": "ab76977ba181cf14d6bd92ddf9226b98ff69bbabc193a4e1f19d194b66830ca4",
+          "size": 5442755
         }
       }
     },
     {
       "id": "medinext",
       "name": "MediNext 302 播放负载与风控",
-      "version": "2.4.3",
+      "version": "2.4.4",
       "description": "原生302播放负载与风控引擎：支持115多号均衡、独立秒传、播放事件联动、智能预热与防爬。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
@@ -88,9 +88,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.15/medinext-2.4.3-linux-amd64.tar.gz",
-          "sha256": "319e7b41d794279fc658d474649acbfe8b4189e1ab371255f8a8519d94182e18",
-          "size": 4589612
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medinext-2.4.4-linux-amd64.tar.gz",
+          "sha256": "d1ebdbf83aa44bd887b77dcb504e01df880308437fec115418663645241f3835",
+          "size": 4483623
         }
       }
     },
@@ -124,7 +124,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediSubs 智能订阅中心",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "七合一智能订阅发现与追更中枢：聚合 TMDB 热门、五大平台实时热播榜（腾讯/爱奇艺/优酷/芒果/B站，支持可选 MediaRef 精确反查）、猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置双模式热门榜单发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -138,9 +138,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.13/medisubs-1.1.0-linux-amd64.tar.gz",
-          "sha256": "9c4f0f49affebd75c6b05593a596a2150d1712b4cb632c34604b9e30eb7cc758",
-          "size": 4171023
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medisubs-1.1.1-linux-amd64.tar.gz",
+          "sha256": "1bc0759ad634a4607202aad2bc061a65ef96a2e3f10c258f4b4acd3ac57663bd",
+          "size": 4103560
         }
       }
     },
@@ -151,7 +151,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediCast 演职员中文化引擎",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "description": "三层渐进式演职员中文化引擎：融合 TMDB 中文别名与纯 Rust 繁转简（L1）、Wikidata P4985 精准反查（L2）、OpenAI 兼容整片批量角色/长尾演员精译（L3）与全局人物词典永久复用，支持单片试译预览、快照一键回滚与安全边界保护。",
       "api_version": 1,
       "min_mediary_version": "3.5.7",
@@ -165,9 +165,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medicast-1.3.1-linux-amd64.tar.gz",
-          "sha256": "0b75c88c63f53d42e6274292d3fdc5b5943c06026f75c01eddd00af9633a7136",
-          "size": 3703679
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medicast-1.3.2-linux-amd64.tar.gz",
+          "sha256": "d10d483b56cdfa11040ecb3d83e435690b45a0284a03e79cf3eaaf990dda55a0",
+          "size": 3634778
         }
       }
     },
@@ -178,7 +178,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediBell 事件门铃与告警中枢",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly 与 subscriptions.total_unverified 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -189,9 +189,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.14/medibell-1.0.1-linux-amd64.tar.gz",
-          "sha256": "618ffd61fc6feba3ac092e6b544bc8110ba72809e30f499d2aecf24980d1d1b2",
-          "size": 3533244
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medibell-1.0.2-linux-amd64.tar.gz",
+          "sha256": "31fc2257d298ad68f5bedea7a9ce6b939d7017e2539c4626affdbbe17742c536",
+          "size": 3488992
         }
       }
     }
