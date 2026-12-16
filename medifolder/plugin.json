@@ -2,9 +2,9 @@
   "api_version": 1,
   "id": "medifolder",
   "name": "MediFolder 文件夹浏览",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_mediary_version": "3.5.7",
-  "description": "纯只读文件夹视图浏览插件：通过两阶段增量同步（列表 ID 全量比对 + 分批详情路径落库）在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面聚合、目录内搜索排序与一键复制详情链接/文件路径。",
+  "description": "纯只读文件夹视图浏览插件：支持 Mediary v3.6.7+ 列表直出路径快路径（include_fields=path）提速同步与低版本自动回退详情补全，在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面保护与轻量补齐、目录内搜索排序与一键复制详情链接/文件路径。",
   "action_runtime": {
     "entrypoint": "./plugin"
   },

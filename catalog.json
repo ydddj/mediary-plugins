@@ -34,7 +34,7 @@
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.3.0",
+      "version": "3.3.1",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -61,9 +61,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.13/mediwash-3.3.0-linux-amd64.tar.gz",
-          "sha256": "c6cdfe543d15b39b9e5903241e186a8e7091584a89b5187ff0ad5d88dd4c3def",
-          "size": 5425619
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/mediwash-3.3.1-linux-amd64.tar.gz",
+          "sha256": "bbfdc2b45c2315c092d93a92868224301d16ef4cfc78863deaf132f4518a9f16",
+          "size": 5429762
         }
       }
     },
@@ -202,8 +202,8 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediFolder 文件夹浏览",
-      "version": "1.0.0",
-      "description": "纯只读文件夹视图浏览插件：通过两阶段增量同步（列表 ID 全量比对 + 分批详情路径落库）在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面聚合、目录内搜索排序与一键复制详情链接/文件路径。",
+      "version": "1.1.0",
+      "description": "纯只读文件夹视图浏览插件：支持 Mediary v3.6.7+ 列表直出路径快路径（include_fields=path）提速同步与低版本自动回退详情补全，在本地 SQLite WAL 构建虚拟目录树，支持自动公共根前缀剥离、单条目文件夹自动折叠、封面保护与轻量补齐、目录内搜索排序与一键复制详情链接/文件路径。",
       "api_version": 1,
       "min_mediary_version": "3.5.7",
       "permissions": [
@@ -211,9 +211,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medifolder-1.0.0-linux-amd64.tar.gz",
-          "sha256": "5950992067fb2ea351266e55a4d29d19e08da5a7e4079dd2b7634970f184f116",
-          "size": 2567401
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medifolder-1.1.0-linux-amd64.tar.gz",
+          "sha256": "bf7d00ccbb74668c2b627d9593ba0f7508ff3a2cf0f2e0552a6150c141a7b144",
+          "size": 2578114
         }
       }
     }
