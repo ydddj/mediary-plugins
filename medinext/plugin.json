@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "min_mediary_version": "3.5.0",
   "description": "原生302播放负载与风控：115多号均衡、独立秒传、事件联动、预热、防爬与媒体用户批量邀请。",
   "events": [
