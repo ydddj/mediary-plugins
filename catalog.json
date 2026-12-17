@@ -124,8 +124,8 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediSubs 智能订阅中心",
-      "version": "1.1.1",
-      "description": "七合一智能订阅发现与追更中枢：聚合 TMDB 热门、五大平台实时热播榜（腾讯/爱奇艺/优酷/芒果/B站，支持可选 MediaRef 精确反查）、猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置双模式热门榜单发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
+      "version": "1.2.0",
+      "description": "八合一智能订阅发现与追更中枢：聚合 Lux 想看（含可选追剧清单）、TMDB 热门、五大平台实时热播榜（腾讯/爱奇艺/优酷/芒果/B站，支持可选 MediaRef 精确反查）、猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置双模式热门榜单发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
       "permissions": [
@@ -138,9 +138,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.16/medisubs-1.1.1-linux-amd64.tar.gz",
-          "sha256": "1bc0759ad634a4607202aad2bc061a65ef96a2e3f10c258f4b4acd3ac57663bd",
-          "size": 4103560
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.17/medisubs-1.2.0-linux-amd64.tar.gz",
+          "sha256": "81852820dad38dc372b525c82a621a71fee9e6fd634161b93916378f5da49ad3",
+          "size": 4001842
         }
       }
     },
