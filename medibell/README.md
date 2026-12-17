@@ -1,4 +1,4 @@
-# MediBell 事件门铃与告警中枢 v1.0.2
+# MediBell 事件门铃与告警中枢 v1.0.3
 
 > 面向 Mediary `v3.5.0+` 的通用事件门铃与 Webhook 转发中枢插件（Rust 单文件二进制 + SQLite 持久化 + Liquid Glass 工作台）。
 
