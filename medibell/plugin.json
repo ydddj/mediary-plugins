@@ -2,12 +2,13 @@
   "api_version": 1,
   "id": "medibell",
   "name": "MediBell 事件门铃与告警中枢",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "min_mediary_version": "3.5.0",
-  "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly 与 subscriptions.total_unverified 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
+  "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly、subscriptions.total_unverified 与 subscriptions.schedule_missing 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
   "events": [
     "logs.anomaly",
-    "subscriptions.total_unverified"
+    "subscriptions.total_unverified",
+    "subscriptions.schedule_missing"
   ],
   "webhook_url": "http://127.0.0.1:18120/webhook",
   "signing_secret_field": "webhook_secret",

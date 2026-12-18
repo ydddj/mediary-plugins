@@ -1,6 +1,6 @@
-# MediBell 事件门铃与告警中枢 v1.0.5
+# MediBell 事件门铃与告警中枢 v1.0.6
 
-> 面向 Mediary `v3.5.0+` 的通用事件门铃与 Webhook 转发中枢插件（Rust 单文件二进制 + SQLite 持久化 + Liquid Glass 工作台）。
+> 面向 Mediary `v3.5.0+` 的通用事件门铃与 Webhook 转发中枢插件（Rust 单文件二进制 + SQLite 持久化 + Liquid Glass 工作台），支持 `logs.anomaly`、`subscriptions.total_unverified` 与 `subscriptions.schedule_missing`（排播缺失）三类宿主事件订阅与转发。
 
 ## 核心特性
 
