@@ -4,7 +4,7 @@
     {
       "id": "medifind",
       "name": "MediFind 网盘聚合引擎",
-      "version": "3.2.31",
+      "version": "3.2.32",
       "description": "聚合 TG 频道、影巢与 AYClub 多源网盘搜片，支持订阅追更、115 选集转存、私有神盾索引与 FindBOT 联动。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medifind",
@@ -25,9 +25,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/medifind-3.2.31-linux-amd64.tar.gz",
-          "sha256": "29692e5d01bc68561376889be90ff156c09b0a6c3a5516d57ce0689d6d039291",
-          "size": 5682568
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/medifind-3.2.32-linux-amd64.tar.gz",
+          "sha256": "877cf3abe62620fb466d226073a4c7d7cde43d1b652524d2211acb4313adf086",
+          "size": 5725607
         }
       }
     },
@@ -124,7 +124,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediSubs 智能订阅中心",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "八合一智能订阅发现与追更中枢：聚合 Lux 想看（含可选追剧清单）、TMDB 热门、五大平台实时热播榜（腾讯/爱奇艺/优酷/芒果/B站，支持可选 MediaRef 精确反查）、猫眼榜单、豆瓣将映、豆瓣想看、影巢趋势与自定义订阅 RSS，内置双模式热门榜单发现、待定档候补队列、防重复抢订黑名单、全源二级分类过滤与每日追更日程提醒。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -138,9 +138,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/medisubs-1.2.1-linux-amd64.tar.gz",
-          "sha256": "ac5adb8fc3c37277df03914ce1e160ceb31a5ae33727ffc1681d8c565e3fcf1e",
-          "size": 4005768
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/medisubs-1.2.2-linux-amd64.tar.gz",
+          "sha256": "d1a59fe3cd7ac49e0d109e2750f575301e93959bd748e4a710cf4ed4e09d7062",
+          "size": 4088899
         }
       }
     },
