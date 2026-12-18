@@ -34,7 +34,7 @@
     {
       "id": "mediwash",
       "name": "MediWash 归档入库与权重洗版",
-      "version": "3.3.3",
+      "version": "3.3.4",
       "description": "115 单目录权重洗版与原生归档插件：支持双引擎打分、流媒体识别、自动删旧与 PT 升级。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/mediwash",
@@ -61,9 +61,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/mediwash-3.3.3-linux-amd64.tar.gz",
-          "sha256": "ff5c7682fae1b9a36e1e7ebecaf1ffbea91894c4fae0d25a74e44bce9fd8940f",
-          "size": 5128660
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/mediwash-3.3.4-linux-amd64.tar.gz",
+          "sha256": "5904bf71e51dc020845cfb7140b319af4698ac95c28d62a2187ff6765efe298d",
+          "size": 5089154
         }
       }
     },
