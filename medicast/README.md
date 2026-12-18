@@ -1,6 +1,12 @@
-# MediCast 演职员中文化引擎 (v1.3.3)
+# MediCast 演职员中文化引擎 (v1.3.4)
 
 面向 Mediary `v3.5.7+` 原生闭环的三层渐进式演职员简体中文化插件，通过官方 `/api/plugin/*` 授权 HTTP API 对媒体库中的全部电影与剧集演职员表进行无损、可预览、可回滚的渐进中文化。
+
+> **v1.3.4 亮点（GLIBC 门禁 + 模块化拆分 + L3 月度预算护栏 / 词典冲突导入锁定 / 增量巡检队列）**：
+> - **L3 月度预算护栏与按批限速**：支持配置月度 Token 上限（`llm_monthly_token_limit`）、月度预估费用上限（`llm_monthly_cost_limit_usd` 与可配置输入/输出每百万 Token 单价）及按批调用间隔（`llm_batch_interval_ms`）；SQLite 按自然月累计真实/保守估算消耗，超限时安全降级跳过 L3 不阻塞 L1/L2 与词典命中，并发送当月去重预警通知。
+> - **人物词典人工锁定与冲突导入导出**：支持单条/批量一键切换人工锁定（`locked = true` 严禁被 L1/L2/L3 自动覆盖）；批量导入支持冲突预检与三种策略（`skip` / `overwrite_unlocked` / `force_overwrite`）及严格大小与格式校验。
+> - **增量巡检队列**：新增「增量巡检 / 全量扫描」切换，通过 `media_scan_index` 快照与水位索引优先将新入库或仍缺中文译名的影片入队，保留手动全量重扫入口与跳过/入队统计。
+> - **基座加固**：默认采用 `rust:1.86-bookworm` 容器构建与 `GLIBC <= 2.36` 门禁校验，将 `translator` 与核心测试模块化拆分，零编译告警。
 
 > **v1.3.2 亮点（通知封面/图标预签名 URL 防泄露安全加固）**：
 > - **云存储预签名 URL 双重拦截**：在 `GET /settings` 提取宿主通知图标与 `POST /plugin/notifications` 最终发信前，统一通过 `sanitize_https_image_url`（含百分号解码防绕过）拦截 S3 SigV4/SigV2、Azure SAS、OSS/COS/GCS/OBS/七牛等含临时签名/凭证参数的预签名图片链接，并安全回退至官方默认 HTTPS 封面；普通公开图片携带的无害展示参数（如 `?w=780&v=2`、`?format=webp&quality=80`）原样放行。
