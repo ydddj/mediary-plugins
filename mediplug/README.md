@@ -1,12 +1,15 @@
-# MediPlug 插件源管理与 GitHub 桥接引擎 (v1.2.2)
+# MediPlug 插件源管理与 GitHub 桥接引擎 (v1.2.3)
 
 面向 **Mediary v3.5.0+** 的原生 Rust 第三方插件源可视化管理与 GitHub Releases 自动转换桥接插件（`rusqlite` WAL 持久化存储 + 轻量回环 HTTP `catalog.json` 常驻服务 + GitHub Gist 公网 HTTPS 自动托管）。
 
 与 `medifind`（上游找片进货） → `mediwash`（中游归档入库与权重洗版） → `medinext`（下游 302 播放负载与风控）同构开发，补齐 Mediary v3.5.0 多插件源聚合能力的最后一块可视化与自动化拼图：
 
-- **原生 `/api/plugin-store/sources` 可视化面板**：
+- **全插件健康与版本漂移总览看板 + 宿主插件源管理**：
+  - 顶部 4 卡片总览已安装总数、可更新漂移数、源健康异常数与待处理回执数，并展示紧凑漂移清单与「一键检查更新」入口（在未配管理员 Token 时自动回退 `plugins:read` 比对本地桥接源）；如实披露宿主暂不支持一键版本回滚，引导安全手工回退与版本锁定（Pin）；
   - 免手敲 `curl` 命令，图形化查看、新增、编辑、一键启停与删除 Mediary 已注册的第三方 `catalog.json` 插件源，自动保护内置 `official` 官方源并实时展示命名空间冲突告警（`conflicts`），兼容 v3.5.0 第三方源数量上限与公网 HTTPS 源校验。
-- **无 `catalog.json` 的普通 GitHub Release 仓库自动桥接**：
+- **无 `catalog.json` 的普通 GitHub Release 仓库自动桥接 + Cosign 4 态验签 + 镜像自动测速择优**：
+  - 支持读取 Catalog/Release 可选签名产物（`cosign_bundle_url` / `sig_url` / `.bundle` / `.sig` / `SHA256SUMS.sig`），本机存在 `cosign` 时只读执行超时受控的 `cosign verify-blob`，并在插件列表/卡片以四态徽章清晰呈现（`已通过 SHA256 + Cosign 双校验` / `未安装 cosign / 仅 SHA256 校验` / `无签名产物` / `验签失败`），缺少 `cosign` 绝不阻断安装；
+  - 内置轻量级「GitHub 镜像自动测速择优」（并发探测候选镜像与直连，严格单次超时与整体预算、持久化结果、失败自动回退直连或次优健康镜像，并支持同步前自动择优）；
   - 用户只需填入任意 `https://github.com/owner/repo`（或 `owner/repo`，支持单插件仓库与多插件合集 Release 仓库），MediPlug 自动解析其 GitHub Releases 资产（`.tar.gz`）、提取 `digest` / `SHA256SUMS` 或流式计算 64 位小写 `sha256` 并核验包内 `plugin.json` 的 `version`/`requested_scopes` 同索引 `version`/`permissions` 一致性，同时自动检测官方源插件 ID 命名空间冲突；
   - 常驻本地轻量服务动态提供标准 `http://127.0.0.1:18119/catalog.json`（及单仓独立源 `/catalog/<id>.json`），并在宿主强制公网 HTTPS 源时自动同步至公开 GitHub Gist 注册，让没有编写 `catalog.json` 的第三方仓库也能直接在原生「**插件中心**」卡片安装与一键热升级。
 - **原生「插件中心」聚合预览、签名选择性更新与版本锁定（含零死锁自我更新）**：
