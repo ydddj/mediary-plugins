@@ -1,8 +1,8 @@
-# MediPlug 使用说明 (v1.2.3)
+# MediPlug 使用说明 (v1.3.0)
 
 ## 1. 安装与首次配置（适配 Mediary v3.5.0+）
 
-1. 将打包产物 `dist/mediplug-1.2.3-linux-amd64.tar.gz` 在 Mediary「**插件 → 插件中心**」上传安装（或通过 `ydddj/mediary-plugins` 索引源一键安装与热更新）。
+1. 将打包产物 `dist/mediplug-1.3.0-linux-amd64.tar.gz` 在 Mediary「**插件 → 插件中心**」上传安装（或通过 `ydddj/mediary-plugins` 索引源一键安装与热更新）。
 2. 在「**已安装**」页点击 **MediPlug** 卡片的「**配置**」：
    - 勾选授予 `plugins:read`、`settings:read`、`notifications:send` 权限；
    - 开启「**启用插件**」（自动拉起本地 `http://127.0.0.1:18119/catalog.json` 常驻转换服务，停用时 3 秒内自动回收退出）并保存。
@@ -29,7 +29,7 @@
      - 根目录直接包含 `plugin.json` 与 `0755` 权限可执行文件 `plugin`；
      - 严禁包含 `config.json` 或 `data/` 运行态目录，禁止符号链接越界；
      - 解压后体积 `<= 250 MB`；
-     - `requested_scopes` 仅允许 Mediary v3.5.0 权威 32 项合法 scope（含 `dashboard:read`、`downloads:create`、`media-migration:write`、`media-cast:write`、`cookiecloud:read`、`downloader:read`、`downloads:write`、`sites:write`、`sites:adapt`、`filters:write`、`logs:read`）；
+     - `requested_scopes` 对齐 Mediary v3.6.0+ 权威 31 项活跃合法 scope（`media-migration:write` 已归类为 v3.6.0 废弃项，校验器按 `min_mediary_version` 给出准确提示）；MediPlug 自身仅声明 3 项最小权限：`plugins:read`、`settings:read`、`notifications:send`；
      - `playback_hook`：须同时声明常驻 `runtime`；`transport="unix"` 时不得填写 `endpoint` 且 `socket` 必须位于插件 `data/` 目录内相对非符号链接路径；`transport="http"` 时须填写不含凭据的本机回环 `endpoint` 且不得填写 `socket`；`path` 与 `timeout_ms` 合法；
      - `resource_search`：须同时声明 `action_runtime`，`source_id <= -2`，`action` / `transfer_action` 有效，`timeout_seconds` 在 `1 ~ 300` 秒合法范围内；
      - `interactive_view`：须同时声明 `action_runtime`，合法 `action` / `search_action`，`fields` 为非空数组且每项 `key` 合法无重复；
