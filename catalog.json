@@ -101,7 +101,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediLaox 115 老乡互传",
-      "version": "1.0.16",
+      "version": "1.1.0",
       "description": "115 聊天老乡文件互传插件：支持多账号扫码与Cookie导入及低频保活告警、大目录拆批发送与失败分片一键仅重发、标签分流直通 MediWash 待洗版预设与指定目录直存接收。",
       "api_version": 1,
       "min_mediary_version": "3.5.0",
@@ -111,9 +111,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.18/medilaox-1.0.16-linux-amd64.tar.gz",
-          "sha256": "894e8a92137e003c15e157b2e3a628b2bcba200761132ba60ff62f70e7f82533",
-          "size": 3522937
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.20/medilaox-1.1.0-linux-amd64.tar.gz",
+          "sha256": "6e171813dff2dea8d241cf4b7e23fb9589c0dc3a44f35a777229227bf67497d2",
+          "size": 3556859
         }
       }
     },
