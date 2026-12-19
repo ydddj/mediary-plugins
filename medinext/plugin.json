@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.5.3",
+  "version": "2.6.0",
   "min_mediary_version": "3.5.0",
   "description": "原生302播放负载与风控：115多号均衡、独立秒传、事件联动、预热、防爬与媒体用户批量邀请。",
   "events": [
@@ -67,7 +67,7 @@
     "sections": [
       {
         "title": "原生 302 钩子与运维开关",
-        "alert": "基于 Mediary 3.5.0+ 原生 playback_hook（Unix Socket 零端口直连），播放器直接连接 Mediary 8118 端口即可生效。首次安装或升级插件后，请在本页勾选授予 media-service 权限并开启「批准播放决策钩子」后保存，宿主将自动重载插件并秒级热生效。115 扫码绑号/原地换绑、负载均衡池、性能诊断与预热 ROI、用户风控策略与 NextEmby 数据迁移请点击插件卡片「工作台」操作。",
+        "alert": "播放器连接 Mediary 3.5.0+ 即可生效。首次安装或升级后，请在本页勾选授权并批准播放决策钩子后保存；115 绑号、负载均衡、风控与数据迁移请点击「工作台」操作。",
         "fields": [
           {
             "key": "$enabled",
@@ -79,20 +79,20 @@
             "key": "signing_secret",
             "type": "password",
             "label": "播放事件入站验签密钥",
-            "help": "用于 Mediary 宿主向 MediNext 本地回环接口（127.0.0.1:18121/webhook）推送 playback.started / playback.progress / playback.stopped 事件时的 HMAC-SHA256 验签。配置后启用事件驱动秒级释放并发槽位、精准下集预热与低频对账；未配置时自动拒绝未认证事件并维持常规轮询兜底，全程脱敏不外泄"
+            "help": "用于校验宿主推送的播放开始、进度与停止事件。配置后可秒级释放并发名额并精准预热下一集；留空则仅使用定时轮询兜底。"
           },
           {
             "key": "auto_clean_quota",
             "type": "switch",
             "label": "自动执行转存目录配额清理",
-            "help": "开启后定时巡检负载均衡号与用户独立号的秒传缓存用量，按目录隔离 FIFO 清理最旧转存文件（不自动清空 115 回收站，可在工作台单独操作）",
+            "help": "开启后定时巡检转存缓存用量，超额时按从旧到新自动清理（不会自动清空 115 回收站）。",
             "default": true
           },
           {
             "key": "notify",
             "type": "switch",
-            "label": "启用主程序通知中心联动（播放出流、风控拦截与 405 告警）",
-            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通道，细项开关可在插件工作台调整",
+            "label": "启用主程序通知中心联动",
+            "help": "复用 Mediary 主程序已配置的通知通道，细项开关可在插件工作台调整。",
             "default": true
           }
         ]
