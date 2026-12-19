@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medibell",
   "name": "MediBell 事件门铃与告警中枢",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "min_mediary_version": "3.5.0",
   "description": "通用事件门铃与 Webhook 转发中枢：订阅宿主 logs.anomaly、subscriptions.total_unverified 与 subscriptions.schedule_missing 事件，内置本地回环接收器，支持下游 Webhook 自定义配置、HMAC 签名、级别与关键词过滤、去重冷却、失败重试重放及宿主通知联动。",
   "events": [
@@ -60,25 +60,25 @@
     "sections": [
       {
         "title": "门铃接收器与通知联动",
-        "alert": "本插件内置本地回环事件接收器（自动监听 127.0.0.1:18120）。此处仅需配置插件开关、宿主入站验签密钥与主程序通知联动；所有下游 Webhook 转发目标、独立密钥、事件与级别过滤请在插件卡片点击「工作台」一站式管理。",
+        "alert": "此处配置插件开关、入站签名密钥与主程序通知联动；下游转发目标、模板与过滤规则请在「工作台」管理。",
         "fields": [
           {
             "key": "$enabled",
             "type": "switch",
-            "label": "启用插件（启动本地事件门铃接收器）",
+            "label": "启用插件",
             "default": false
           },
           {
             "key": "webhook_secret",
             "type": "password",
             "label": "宿主入站签名密钥",
-            "help": "专门用于 Mediary 宿主向 MediBell 本地回环接口推送事件时的入站 HMAC-SHA256 验签，与工作台下游 Webhook 密钥完全隔离，全程脱敏不外泄"
+            "help": "用于校验宿主推送的事件签名，与工作台下游密钥相互隔离，全程脱敏保存"
           },
           {
             "key": "notify",
             "type": "switch",
-            "label": "同步推送至 Mediary 主程序通知渠道",
-            "help": "复用 Mediary 主程序已配置的企业微信 / Telegram / Bark 通知渠道与模板（默认关闭，仅走工作台 Webhook 转发）",
+            "label": "同步推送至主程序通知渠道",
+            "help": "复用主程序已配置的企业微信 / Telegram / Bark 渠道与模板（默认关闭）",
             "default": false
           }
         ]
