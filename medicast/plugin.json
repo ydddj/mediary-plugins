@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "medicast",
   "name": "MediCast 演职员中文化引擎",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "min_mediary_version": "3.5.7",
   "description": "三层渐进式演职员中文化引擎：融合 TMDB 中文别名与纯 Rust 繁转简（L1）、维基百科精准反查与豆瓣结构化真源（L2/L2.5）、OpenAI/Ollama 多端点批译（L3）与全局人物词典永久复用，支持单片试译预览、快照回滚与安全边界保护。",
   "action_runtime": {
