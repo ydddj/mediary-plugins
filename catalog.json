@@ -70,7 +70,7 @@
     {
       "id": "medinext",
       "name": "MediNext 302 播放负载与风控",
-      "version": "2.6.3",
+      "version": "2.6.4",
       "description": "原生302播放负载与风控：115多号均衡、独立秒传、事件联动、预热、防爬与媒体用户批量邀请。",
       "author": "ydddj",
       "homepage": "https://github.com/ydddj/mediary-plugins/tree/main/medinext",
@@ -88,9 +88,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.21/medinext-2.6.3-linux-amd64.tar.gz",
-          "sha256": "9241f213c466527079f0e92c3ebcff1446ab26413cab093fbc4edb07b3915cc1",
-          "size": 4476626
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2026.12.21/medinext-2.6.4-linux-amd64.tar.gz",
+          "sha256": "d3e9dfa334ef268966cca7487789f27100e56986f6a111c8f6bc887b1b628265",
+          "size": 4481053
         }
       }
     },
