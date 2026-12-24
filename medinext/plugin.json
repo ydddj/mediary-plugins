@@ -2,8 +2,8 @@
   "api_version": 1,
   "id": "medinext",
   "name": "MediNext 302 播放负载与风控",
-  "version": "2.6.5",
-  "min_mediary_version": "3.5.0",
+  "version": "2.6.6",
+  "min_mediary_version": "3.6.17",
   "description": "原生302播放负载与风控：115多号均衡、独立秒传、事件联动、预热、防爬与媒体用户批量邀请。",
   "events": [
     "playback.started",
@@ -26,7 +26,7 @@
     "transport": "unix",
     "socket": "data/playback-hook.sock",
     "path": "/resolve",
-    "timeout_ms": 1500
+    "timeout_ms": 3000
   },
   "ui": {
     "dir": "./ui",
@@ -67,7 +67,7 @@
     "sections": [
       {
         "title": "原生 302 钩子与运维开关",
-        "alert": "播放器连接 Mediary 3.5.0+ 即可生效。首次安装或升级后，请在本页勾选授权并批准播放决策钩子后保存；115 绑号、负载均衡、风控与数据迁移请点击「工作台」操作。",
+        "alert": "播放器连接 Mediary 3.6.17+ 即可生效（播放决策钩子超时已提升至 3000ms）。首次安装或升级后，请在本页勾选授权并重新批准播放决策钩子（审批界面会显示 timeout_ms）后保存；115 绑号、负载均衡、风控与数据迁移请点击「工作台」操作。",
         "fields": [
           {
             "key": "$enabled",
