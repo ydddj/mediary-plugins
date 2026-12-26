@@ -1,4 +1,4 @@
-# MediNext 302 播放负载与风控引擎 (v2.6.7)
+# MediNext 302 播放负载与风控引擎 (v2.6.8)
 
 面向 **Mediary 3.6.17+** 的纯原生 Rust 302 播放调度与观影风控插件（基于宿主 `playback_hook` 常驻 Unix Socket + 官方播放生命周期事件回环 Webhook + `rusqlite` WAL 高并发存储，**零额外反代端口**；声明 `playback_hook.timeout_ms = 3000` 并全链路对齐宿主 `X-Mediary-Hook-Timeout-Ms` 动态预算透传）。
 
