@@ -1,0 +1,94 @@
+{
+  "api_version": 1,
+  "id": "mediart",
+  "name": "MediArt 多源艺术图引擎",
+  "version": "1.0.0",
+  "min_mediary_version": "3.7.3",
+  "description": "多源海报与艺术图优选引擎：融合 Fanart.tv v3 与可选 TMDB Images API，内置 4 档视觉风格预设与自定义规则链，支持按媒体库分流、单片可视化对比选图、原图快照回滚与锁图防回刷守护。",
+  "action_runtime": {
+    "entrypoint": "./plugin"
+  },
+  "ui": {
+    "dir": "./ui",
+    "entry": "index.html",
+    "title": "MediArt 多源艺术图引擎",
+    "eyebrow": "Fanart.tv + TMDB · 分库优选 · 快照回滚",
+    "trigger": {
+      "label": "工作台",
+      "icon": "image"
+    }
+  },
+  "scheduled_actions": [
+    {
+      "action": "sync_artwork",
+      "label": "艺术图优选",
+      "manual": true,
+      "cron": "*/15 * * * *",
+      "timeout_seconds": 300
+    }
+  ],
+  "requested_scopes": [
+    "media-library:read",
+    "media-artwork:write",
+    "catalog:read",
+    "settings:read",
+    "notifications:send"
+  ],
+  "auto_grant_scopes": true,
+  "settings_schema": {
+    "sections": [
+      {
+        "title": "基础开关",
+        "alert": "数据源密钥、优选策略、媒体库分流、单片对比选图、原图快照回滚与锁图守护均请在「工作台」管理。",
+        "fields": [
+          {
+            "key": "$enabled",
+            "type": "switch",
+            "label": "启用插件",
+            "default": false
+          },
+          {
+            "key": "dry_run",
+            "type": "switch",
+            "label": "仅预览模式（干跑）",
+            "help": "开启时仅试算候选命中并记录预览，绝不向宿主写入艺术图",
+            "default": true
+          },
+          {
+            "key": "auto_sync",
+            "type": "switch",
+            "label": "定时艺术图优选",
+            "help": "每 15 分钟按游标优先处理新入库影片，余量额度渐进处理存量条目",
+            "default": true
+          },
+          {
+            "key": "notify",
+            "type": "switch",
+            "label": "推送摘要与告警通知",
+            "help": "复用宿主通知渠道与模板，自动分页并脱敏",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  "data_view": {
+    "title": "MediArt 艺术图优选记录",
+    "file": "data/dashboard.json",
+    "item_label": "优选记录",
+    "summary": [
+      { "key": "optimized_items", "label": "已优化影片" },
+      { "key": "fanart_ratio", "label": "Fanart占比" },
+      { "key": "locked_items", "label": "已锁定" },
+      { "key": "snapshot_count", "label": "可回滚快照" },
+      { "key": "missing_artwork_items", "label": "待补缺图" }
+    ],
+    "fields": [
+      { "key": "title", "label": "影视", "primary": true },
+      { "key": "kind", "label": "类型" },
+      { "key": "status", "label": "状态" },
+      { "key": "detail", "label": "说明" },
+      { "key": "updated_at", "label": "时间" }
+    ]
+  }
+}
