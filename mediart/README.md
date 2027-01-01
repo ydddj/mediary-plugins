@@ -1,4 +1,4 @@
-# MediArt 多源艺术图引擎 (`mediart` v1.0.2)
+# MediArt 多源艺术图引擎 (`mediart` v1.0.3)
 
 Mediary 内置媒体库多源海报与艺术图优选引擎（最低宿主版本 `v3.7.3`）。
 
