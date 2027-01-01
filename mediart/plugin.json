@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "mediart",
   "name": "MediArt 多源艺术图引擎",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "min_mediary_version": "3.7.3",
   "description": "多源海报与艺术图优选引擎：融合 Fanart.tv v3 与可选 TMDB Images API，内置 4 档视觉风格预设与自定义规则链，支持按媒体库分流、单片可视化对比选图、原图快照回滚与锁图防回刷守护。",
   "action_runtime": {
