@@ -202,7 +202,7 @@
       "source": "https://github.com/ydddj/mediary-plugins",
       "license": "MIT",
       "name": "MediArt 多源艺术图引擎",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "多源海报与艺术图优选引擎：融合 Fanart.tv v3 与可选 TMDB Images API，内置 4 档视觉风格预设与自定义规则链，支持按媒体库分流、单片可视化对比选图、原图快照回滚与锁图防回刷守护。",
       "api_version": 1,
       "min_mediary_version": "3.7.3",
@@ -215,9 +215,9 @@
       ],
       "artifacts": {
         "linux-amd64": {
-          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2027.01.02/mediart-1.0.5-linux-amd64.tar.gz",
-          "sha256": "9acbfcd1a4bbd21288e0c25a0a1fcd231a33b2a67ee9f71bd349f38f251fecb0",
-          "size": 3324731
+          "url": "https://github.com/ydddj/mediary-plugins/releases/download/v2027.01.02/mediart-1.0.6-linux-amd64.tar.gz",
+          "sha256": "b875ec5a0b7639bee329be275f24c80a9a310f17bbc0b1cf0039f3a23a88f90c",
+          "size": 3344685
         }
       }
     }
